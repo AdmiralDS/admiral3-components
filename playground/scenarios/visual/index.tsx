@@ -22,6 +22,7 @@ import { SpinnerVisualTemplate } from './SpinnerVisual.template';
 import { TextAreaVisualTemplate } from './TextAreaVisual.template';
 import { ToggleVisualTemplate } from './ToggleVisual.template';
 import { TooltipVisualTemplate } from './TooltipVisual.template';
+import { ModalVisualTemplate } from './ModalVisual.template';
 
 export const visualScenarios: PlaygroundScenario[] = [
   { id: VISUAL_SCENARIO_IDS.badge, title: 'Visual / Badge', visual: true, render: () => <BadgeVisualTemplate /> },
@@ -54,6 +55,7 @@ export const visualScenarios: PlaygroundScenario[] = [
   { id: VISUAL_SCENARIO_IDS.input, title: 'Visual / Input', visual: true, render: () => <InputVisualTemplate /> },
   { id: VISUAL_SCENARIO_IDS.link, title: 'Visual / Link', visual: true, render: () => <LinkVisualTemplate /> },
   { id: VISUAL_SCENARIO_IDS.list, title: 'Visual / List', visual: true, render: () => <ListVisualTemplate /> },
+  { id: VISUAL_SCENARIO_IDS.modal, title: 'Visual / Modal', visual: true, render: () => <ModalVisualTemplate /> },
   { id: VISUAL_SCENARIO_IDS.pills, title: 'Visual / Pills', visual: true, render: () => <PillsVisualTemplate /> },
   {
     id: VISUAL_SCENARIO_IDS.progressHeader,

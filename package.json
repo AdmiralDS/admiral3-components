@@ -58,6 +58,10 @@
       "types": "./dist/components/List/index.d.ts",
       "import": "./dist/components/List/index.js"
     },
+    "./modal": {
+      "types": "./dist/components/Modal/index.d.ts",
+      "import": "./dist/components/Modal/index.js"
+    },
     "./pills": {
       "types": "./dist/components/Pills/index.d.ts",
       "import": "./dist/components/Pills/index.js"

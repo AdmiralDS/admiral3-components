@@ -22,6 +22,7 @@ import { textAreaScenarios } from './text-area';
 import { toggleScenarios } from './toggle';
 import { tooltipScenarios } from './tooltip';
 import { visualScenarios } from './visual';
+import { modalScenarios } from './modal';
 
 export type PlaygroundScenario = {
   id: string;
@@ -42,6 +43,7 @@ export const playgroundScenarios = [
   ...inputScenarios,
   ...linkScenarios,
   ...listScenarios,
+  ...modalScenarios,
   ...pillsScenarios,
   ...progressHeaderScenarios,
   ...progressPageScenarios,
