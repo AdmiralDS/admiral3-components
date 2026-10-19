@@ -13,6 +13,8 @@ import { hintScenarios } from './hint';
 import { inputScenarios } from './input';
 import { linkScenarios } from './link';
 import { listScenarios } from './list';
+import { modalScenarios } from './modal';
+import { modalDialogSpikeScenarios } from './modal-dialog-spike';
 import { pillsScenarios } from './pills';
 import { progressHeaderScenarios } from './progress-header';
 import { progressPageScenarios } from './progress-page';
@@ -24,7 +26,6 @@ import { textAreaScenarios } from './text-area';
 import { toggleScenarios } from './toggle';
 import { tooltipScenarios } from './tooltip';
 import { visualScenarios } from './visual';
-import { modalScenarios } from './modal';
 
 export type PlaygroundScenario = {
   id: string;
@@ -48,6 +49,7 @@ export const playgroundScenarios = [
   ...linkScenarios,
   ...listScenarios,
   ...modalScenarios,
+  ...modalDialogSpikeScenarios,
   ...pillsScenarios,
   ...progressHeaderScenarios,
   ...progressPageScenarios,
