@@ -3,7 +3,9 @@ import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 
 import styled from 'styled-components';
 
-import { Button, Hint, Tooltip, useHint, useTooltip } from '@admiral-ds/admiral3-components';
+import { Button, Hint, useHint } from '@admiral-ds/admiral3-components';
+
+import { FloatingPortalProvider } from '../../src/components/_internal/FloatingPortal';
 
 type DialogPhase = 'closed' | 'open';
 
@@ -27,6 +29,7 @@ type SpikeDialogProps = {
   closeOnOutsideClick: boolean;
   dialogId: string;
   nested?: boolean;
+  placeFloatingInsideDialog: boolean;
   onOpenChange: (open: boolean) => void;
   open: boolean;
   title: string;
@@ -85,6 +88,10 @@ const DialogSurface = styled.div`
   gap: 16px;
   padding: 24px;
   overflow: auto;
+`;
+
+const FloatingPortalHost = styled.div`
+  position: static;
 `;
 
 const DialogHeader = styled.header`
@@ -163,28 +170,27 @@ const DialogEventLog = ({ entries }: { entries: EventLogEntry[] }) => {
   );
 };
 
-const PopupExperiments = () => {
-  const tooltip = useTooltip<HTMLButtonElement>();
+const HintExperiment = ({ dialogId }: { dialogId: string }) => {
   const hint = useHint<HTMLButtonElement>({ triggerMode: 'click' });
+  const [activationCount, setActivationCount] = useState(0);
 
   return (
     <Panel>
-      <strong>Popup experiments</strong>
+      <strong>Hint portal experiment</strong>
       <Controls>
-        <Button {...tooltip.triggerProps}>Tooltip trigger</Button>
-        {tooltip.isVisible ? (
-          <Tooltip {...tooltip.tooltipProps} tooltipPosition="bottom">
-            Tooltip через текущий portal
-          </Tooltip>
-        ) : null}
-
-        <Button {...hint.triggerProps}>Hint trigger</Button>
+        <Button {...hint.triggerProps} data-testid={`${dialogId}-hint-trigger`}>
+          Открыть Hint
+        </Button>
         {hint.isVisible ? (
-          <Hint {...hint.hintProps} hintPosition="bottom">
-            Hint через текущий portal
+          <Hint {...hint.hintProps} data-testid={`${dialogId}-hint`} hintPosition="bottom">
+            <p>Интерактивный Hint через общий FloatingPortal.</p>
+            <Button data-testid={`${dialogId}-hint-action`} onClick={() => setActivationCount((count) => count + 1)}>
+              Действие внутри Hint
+            </Button>
           </Hint>
         ) : null}
       </Controls>
+      <output data-testid={`${dialogId}-hint-activation-count`}>Срабатываний: {activationCount}</output>
     </Panel>
   );
 };
@@ -198,9 +204,11 @@ const SpikeDialog = ({
   nested = false,
   onOpenChange,
   open,
+  placeFloatingInsideDialog,
   title,
 }: SpikeDialogProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [floatingPortalHost, setFloatingPortalHost] = useState<HTMLDivElement | null>(null);
 
   const logEvent = useCallback(
     (eventName: string, event?: Event) => {
@@ -279,6 +287,18 @@ const SpikeDialog = ({
     }
   };
 
+  const surface = (
+    <DialogSurface>
+      <DialogHeader>
+        <h2 id={`${dialogId}-title`}>{title}</h2>
+        <Button aria-label={`Закрыть ${title}`} onClick={() => onOpenChange(false)}>
+          Закрыть
+        </Button>
+      </DialogHeader>
+      {children}
+    </DialogSurface>
+  );
+
   return (
     <NativeDialog
       $nested={nested}
@@ -288,15 +308,12 @@ const SpikeDialog = ({
       onPointerDown={handleDialogPointerDown}
       ref={dialogRef}
     >
-      <DialogSurface>
-        <DialogHeader>
-          <h2 id={`${dialogId}-title`}>{title}</h2>
-          <Button aria-label={`Закрыть ${title}`} onClick={() => onOpenChange(false)}>
-            Закрыть
-          </Button>
-        </DialogHeader>
-        {children}
-      </DialogSurface>
+      {placeFloatingInsideDialog ? (
+        <FloatingPortalProvider container={floatingPortalHost}>{surface}</FloatingPortalProvider>
+      ) : (
+        surface
+      )}
+      <FloatingPortalHost data-testid={`${dialogId}-floating-portal-host`} ref={setFloatingPortalHost} />
     </NativeDialog>
   );
 };
@@ -307,6 +324,7 @@ export const ModalDialogSpike = () => {
   const [closeOnEscapeKeyDown, setCloseOnEscapeKeyDown] = useState(true);
   const [closeOnOutsideClick, setCloseOnOutsideClick] = useState(true);
   const [longContent, setLongContent] = useState(false);
+  const [placeFloatingInsideDialog, setPlaceFloatingInsideDialog] = useState(true);
   const [entries, setEntries] = useState<EventLogEntry[]>([]);
   const nextLogId = useRef(0);
 
@@ -359,6 +377,14 @@ export const ModalDialogSpike = () => {
             />
             Длинный контент
           </CheckboxLabel>
+          <CheckboxLabel>
+            <input
+              checked={placeFloatingInsideDialog}
+              onChange={(event) => setPlaceFloatingInsideDialog(event.currentTarget.checked)}
+              type="checkbox"
+            />
+            Floating portal внутри dialog
+          </CheckboxLabel>
         </Controls>
         <output aria-live="polite">
           parent open={String(parentOpen)}, child open={String(childOpen)}
@@ -373,6 +399,7 @@ export const ModalDialogSpike = () => {
         dialogId="parent"
         onOpenChange={setParentOpenSafely}
         open={parentOpen}
+        placeFloatingInsideDialog={placeFloatingInsideDialog}
         title="Родительский dialog"
       >
         <FormGrid>
@@ -389,7 +416,7 @@ export const ModalDialogSpike = () => {
           </label>
         </FormGrid>
 
-        <PopupExperiments />
+        <HintExperiment dialogId="parent" />
 
         {longContent
           ? Array.from({ length: 12 }, (_, index) => (
@@ -421,6 +448,7 @@ export const ModalDialogSpike = () => {
           nested
           onOpenChange={setChildOpen}
           open={childOpen}
+          placeFloatingInsideDialog={placeFloatingInsideDialog}
           title="Вложенный dialog"
         >
           <p>Нижний Modal должен оставаться видимым, но неактивным.</p>
@@ -428,6 +456,7 @@ export const ModalDialogSpike = () => {
             Поле вложенного окна
             <input data-testid="child-input" placeholder="Фокус остаётся в верхнем окне" />
           </label>
+          <HintExperiment dialogId="child" />
           <Panel>
             <strong>Последние события</strong>
             <DialogEventLog entries={entries.slice(-10)} />
