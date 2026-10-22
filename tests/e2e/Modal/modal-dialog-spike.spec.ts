@@ -86,4 +86,32 @@ test.describe('Native dialog technical spike', () => {
     await expect(parent).toHaveAttribute('open', '');
     await expect(page.getByTestId('dialog-event-log').first()).toContainText('[child] cancel');
   });
+
+  test('consumes Escape without closing when closeOnEscapeKeyDown is false', async ({ page }) => {
+    await page.goto(getPlaygroundScenarioPath(scenarioId));
+    await page.getByLabel('closeOnEscapeKeyDown').uncheck();
+    await page.getByTestId('parent-open-trigger').click();
+    await page.keyboard.press('Escape');
+
+    await expect(page.getByTestId('parent-dialog')).toHaveAttribute('open', '');
+    await expect(page.getByTestId('dialog-event-log').first()).toContainText('[parent] cancel');
+  });
+
+  test('closes only through the custom backdrop handler when outside click is enabled', async ({ page }) => {
+    await page.goto(getPlaygroundScenarioPath(scenarioId));
+    await page.getByTestId('parent-open-trigger').click();
+    await page.mouse.click(5, 5);
+
+    await expect(page.getByTestId('parent-dialog')).not.toHaveAttribute('open', '');
+    await expect(page.getByTestId('dialog-event-log').first()).toContainText('[parent] outside pointerdown');
+  });
+
+  test('blocks backdrop dismissal when closeOnOutsideClick is false', async ({ page }) => {
+    await page.goto(getPlaygroundScenarioPath(scenarioId));
+    await page.getByLabel('closeOnOutsideClick').uncheck();
+    await page.getByTestId('parent-open-trigger').click();
+    await page.mouse.click(5, 5);
+
+    await expect(page.getByTestId('parent-dialog')).toHaveAttribute('open', '');
+  });
 });

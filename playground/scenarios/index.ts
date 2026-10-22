@@ -14,6 +14,8 @@ import { inputScenarios } from './input';
 import { linkScenarios } from './link';
 import { listScenarios } from './list';
 import { modalScenarios } from './modal';
+import { modalDialogFocusSpikeScenarios } from './modal-dialog-focus-spike';
+import { modalDialogScrollSpikeScenarios } from './modal-dialog-scroll-spike';
 import { modalDialogSpikeScenarios } from './modal-dialog-spike';
 import { pillsScenarios } from './pills';
 import { progressHeaderScenarios } from './progress-header';
@@ -49,6 +51,8 @@ export const playgroundScenarios = [
   ...linkScenarios,
   ...listScenarios,
   ...modalScenarios,
+  ...modalDialogFocusSpikeScenarios,
+  ...modalDialogScrollSpikeScenarios,
   ...modalDialogSpikeScenarios,
   ...pillsScenarios,
   ...progressHeaderScenarios,
