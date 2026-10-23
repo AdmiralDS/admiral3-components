@@ -1,10 +1,10 @@
 import { createRef } from 'react';
 
-import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { MODAL_DIMENSIONS, MODAL_WIDTH } from './constants';
 import { Modal } from './Modal';
-import { MODAL_DIMENSIONS, MODAL_DIMENSION_PARAMETERS } from './constants';
 
 describe('Modal', () => {
   afterEach(() => {
@@ -42,8 +42,23 @@ describe('Modal', () => {
     const component = screen.getByTestId('modal');
 
     expect(component).toHaveStyle({
-      minHeight: `${MODAL_DIMENSION_PARAMETERS[dimension].minHeight}px`,
+      width: `${MODAL_WIDTH[dimension]}px`,
     });
     expect(component).not.toHaveAttribute('dimension');
+  });
+
+  it('requests close on Escape when enabled', () => {
+    const onClose = vi.fn();
+    render(<Modal closeOnEscapeKeyDown onClose={onClose} />);
+
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it('renders an accessible close button', () => {
+    render(<Modal locale={{ closeButtonAriaLabel: 'Закрыть окно' }} />);
+
+    expect(screen.getByRole('button', { name: 'Закрыть окно' })).toBeInTheDocument();
   });
 });
