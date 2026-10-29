@@ -7,13 +7,16 @@
       "rawBytes": 1422
     },
     "button": {
-      "rawBytes": 22793
+      "rawBytes": 24483
+    },
+    "button-group": {
+      "rawBytes": 4899
     },
     "check-box": {
-      "rawBytes": 11999
+      "rawBytes": 12111
     },
     "chips": {
-      "rawBytes": 13178
+      "rawBytes": 16024
     },
     "divider": {
       "rawBytes": 1543
@@ -27,8 +30,11 @@
     "helper-components": {
       "rawBytes": 9796
     },
+    "hint": {
+      "rawBytes": 14813
+    },
     "input": {
-      "rawBytes": 13292
+      "rawBytes": 13406
     },
     "link": {
       "rawBytes": 2676
@@ -37,7 +43,7 @@
       "rawBytes": 4030
     },
     "pills": {
-      "rawBytes": 5555
+      "rawBytes": 5671
     },
     "progress-header": {
       "rawBytes": 2489
@@ -49,7 +55,7 @@
       "rawBytes": 2252
     },
     "radio-button": {
-      "rawBytes": 9008
+      "rawBytes": 9120
     },
     "skeleton": {
       "rawBytes": 1298
@@ -58,13 +64,13 @@
       "rawBytes": 6566
     },
     "text-area": {
-      "rawBytes": 24414
+      "rawBytes": 28009
     },
     "toggle": {
       "rawBytes": 7700
     },
     "tooltip": {
-      "rawBytes": 8120
+      "rawBytes": 10939
     }
   },
   "version": 1

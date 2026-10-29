@@ -22,6 +22,10 @@
       "types": "./dist/components/Button/index.d.ts",
       "import": "./dist/components/Button/index.js"
     },
+    "./button-group": {
+      "types": "./dist/components/ButtonGroup/index.d.ts",
+      "import": "./dist/components/ButtonGroup/index.js"
+    },
     "./check-box": {
       "types": "./dist/components/CheckBox/index.d.ts",
       "import": "./dist/components/CheckBox/index.js"
@@ -45,6 +49,10 @@
     "./helper-components": {
       "types": "./dist/components/HelperComponents/index.d.ts",
       "import": "./dist/components/HelperComponents/index.js"
+    },
+    "./hint": {
+      "types": "./dist/components/Hint/index.d.ts",
+      "import": "./dist/components/Hint/index.js"
     },
     "./input": {
       "types": "./dist/components/Input/index.d.ts",

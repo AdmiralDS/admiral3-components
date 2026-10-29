@@ -3,11 +3,13 @@ import type { ReactElement } from 'react';
 import { badgeScenarios } from './badge';
 import { badgeDotScenarios } from './badge-dot';
 import { buttonScenarios } from './button';
+import { buttonGroupScenarios } from './button-group';
 import { checkBoxScenarios } from './check-box';
 import { chipsScenarios } from './chips';
 import { dividerScenarios } from './divider';
 import { fieldSetScenarios } from './field-set';
 import { formItemScenarios } from './form-item';
+import { hintScenarios } from './hint';
 import { inputScenarios } from './input';
 import { linkScenarios } from './link';
 import { listScenarios } from './list';
@@ -35,11 +37,13 @@ export const playgroundScenarios = [
   ...badgeScenarios,
   ...badgeDotScenarios,
   ...buttonScenarios,
+  ...buttonGroupScenarios,
   ...checkBoxScenarios,
   ...chipsScenarios,
   ...dividerScenarios,
   ...fieldSetScenarios,
   ...formItemScenarios,
+  ...hintScenarios,
   ...inputScenarios,
   ...linkScenarios,
   ...listScenarios,
