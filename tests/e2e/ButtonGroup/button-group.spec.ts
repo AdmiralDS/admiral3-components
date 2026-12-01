@@ -25,15 +25,14 @@ const customFocusColorToken = '--admiral-color-success-stroke-1-rest';
 const dimensions = BUTTON_DIMENSION_PARAMETERS;
 
 test.describe('ButtonGroup playground', () => {
-  test('renders a labelled horizontal toolbar with uniform Button props', async ({ page }) => {
+  test('renders a labelled group with uniform Button props', async ({ page }) => {
     await page.goto(getPlaygroundScenarioPath(defaultScenarioId));
 
     const group = page.getByTestId('button-group');
     const buttons = group.getByRole('button');
 
-    await expect(group).toHaveRole('toolbar');
+    await expect(group).toHaveRole('group');
     await expect(group).toHaveAccessibleName('Действия');
-    await expect(group).toHaveAttribute('aria-orientation', 'horizontal');
     await expect(group).toHaveAttribute('data-appearance', 'solid');
     await expect(group).toHaveAttribute('data-color-mode', 'colored');
     await expect(group).toHaveAttribute('data-dimension', 'm');
@@ -84,7 +83,7 @@ test.describe('ButtonGroup playground', () => {
     await expect(last).toBeFocused();
   });
 
-  test('moves the Tab stop when a child Button disables itself', async ({ page, browserName }) => {
+  test('recovers focus when a child Button disables itself', async ({ page, browserName }) => {
     const tabKey = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
     await page.goto(getPlaygroundScenarioPath(childDisabledScenarioId));
 
@@ -98,7 +97,12 @@ test.describe('ButtonGroup playground', () => {
     await expect(selfDisabling).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(selfDisabling).toBeDisabled();
+    await expect(selfDisabling).toHaveAttribute('tabindex', '-1');
     await expect(remaining).toHaveAttribute('tabindex', '0');
+    await expect(remaining).toBeFocused();
+
+    await page.keyboard.press(tabKey);
+    await expect(page.getByTestId('after-button-group')).toBeFocused();
 
     await before.focus();
     await page.keyboard.press(tabKey);

@@ -3,8 +3,6 @@ import { createRef } from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import * as overflowUtils from '#src/utils/checkOverflow';
-
 import { SelectableChip } from '../SelectableChip';
 import { FilterChips } from './FilterChips';
 
@@ -15,17 +13,23 @@ describe('FilterChips', () => {
   });
 
   it('reuses SelectableChip tooltip behavior', () => {
-    vi.spyOn(overflowUtils, 'checkOverflow').mockReturnValue(true);
     render(
       <FilterChips value={[]}>
-        <FilterChips.Item value="first" data-testid="first" renderContentTooltip={() => 'Filter tooltip'}>
+        <FilterChips.Item value="first" data-testid="first" renderTooltipContent={() => 'Filter tooltip'}>
           First
         </FilterChips.Item>
       </FilterChips>,
     );
 
-    fireEvent.mouseEnter(screen.getByTestId('first'));
-    expect(screen.getByTestId('first')).toHaveAttribute('title', 'Filter tooltip');
+    const item = screen.getByTestId('first');
+    const content = screen.getByText('First');
+    Object.defineProperties(content, {
+      scrollWidth: { configurable: true, value: 200 },
+      clientWidth: { configurable: true, value: 100 },
+    });
+
+    fireEvent.mouseEnter(item);
+    expect(screen.getByRole('tooltip')).toHaveTextContent('Filter tooltip');
   });
 
   it('selects and deselects items in multiple mode without changing the controlled value itself', () => {
@@ -696,6 +700,34 @@ describe('FilterChips', () => {
     fireEvent.keyDown(readOnly, { key: ' ' });
     fireEvent.click(readOnly);
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('skips an Item when it becomes disabled and restores it when enabled', () => {
+    const renderGroup = (disabled: boolean) => (
+      <FilterChips>
+        <FilterChips.Item value="first">First</FilterChips.Item>
+        <FilterChips.Item value="second" disabled={disabled}>
+          Second
+        </FilterChips.Item>
+        <FilterChips.Item value="third">Third</FilterChips.Item>
+      </FilterChips>
+    );
+    const { rerender } = render(renderGroup(false));
+    const first = screen.getByRole('button', { name: 'First' });
+    const second = screen.getByRole('button', { name: 'Second' });
+    const third = screen.getByRole('button', { name: 'Third' });
+
+    rerender(renderGroup(true));
+    expect(second).toHaveAttribute('aria-disabled', 'true');
+    fireEvent.keyDown(first, { key: 'ArrowRight' });
+    expect(third).toHaveFocus();
+    expect(second).toHaveAttribute('tabindex', '-1');
+
+    rerender(renderGroup(false));
+    expect(second).not.toHaveAttribute('aria-disabled');
+    fireEvent.keyDown(third, { key: 'ArrowLeft' });
+    expect(second).toHaveFocus();
+    expect(second).toHaveAttribute('tabindex', '0');
   });
 
   it('disables FilterChips.Item through the group', () => {
