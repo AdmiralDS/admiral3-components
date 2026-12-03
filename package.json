@@ -58,6 +58,14 @@
       "types": "./dist/components/Hint/index.d.ts",
       "import": "./dist/components/Hint/index.js"
     },
+    "./inline-edit": {
+      "types": "./dist/components/InlineEdit/index.d.ts",
+      "import": "./dist/components/InlineEdit/index.js"
+    },
+    "./inline-edit-area": {
+      "types": "./dist/components/InlineEditArea/index.d.ts",
+      "import": "./dist/components/InlineEditArea/index.js"
+    },
     "./input": {
       "types": "./dist/components/Input/index.d.ts",
       "import": "./dist/components/Input/index.js"

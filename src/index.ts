@@ -10,6 +10,8 @@ export * from './components/FieldSet';
 export * from './components/FormItem';
 export * from './components/HelperComponents';
 export * from './components/Hint';
+export * from './components/InlineEdit';
+export * from './components/InlineEditArea';
 export * from './components/Input';
 export * from './components/InputSlider';
 export * from './components/InputSliderRange';
