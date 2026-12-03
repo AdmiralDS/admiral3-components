@@ -12,6 +12,8 @@ import { FieldSetVisualTemplate } from './FieldSetVisual.template';
 import { FilterChipsVisualTemplate } from './FilterChipsVisual.template';
 import { FormItemVisualTemplate } from './FormItemVisual.template';
 import { HintVisualTemplate } from './HintVisual.template';
+import { InlineEditAreaVisualTemplate } from './InlineEditAreaVisual.template';
+import { InlineEditVisualTemplate } from './InlineEditVisual.template';
 import { InputSliderRangeVisualTemplate } from './InputSliderRangeVisual.template';
 import { InputSliderVisualTemplate } from './InputSliderVisual.template';
 import { InputVisualTemplate } from './InputVisual.template';
@@ -85,6 +87,18 @@ export const visualScenarios: PlaygroundScenario[] = [
     render: () => <FormItemVisualTemplate />,
   },
   { id: VISUAL_SCENARIO_IDS.hint, title: 'Visual / Hint', visual: true, render: () => <HintVisualTemplate /> },
+  {
+    id: VISUAL_SCENARIO_IDS.inlineEdit,
+    title: 'Visual / InlineEdit',
+    visual: true,
+    render: () => <InlineEditVisualTemplate />,
+  },
+  {
+    id: VISUAL_SCENARIO_IDS.inlineEditArea,
+    title: 'Visual / InlineEditArea',
+    visual: true,
+    render: () => <InlineEditAreaVisualTemplate />,
+  },
   { id: VISUAL_SCENARIO_IDS.input, title: 'Visual / Input', visual: true, render: () => <InputVisualTemplate /> },
   {
     id: VISUAL_SCENARIO_IDS.inputSlider,
