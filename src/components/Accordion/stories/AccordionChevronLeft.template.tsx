@@ -17,6 +17,11 @@ const Surface = styled.div<{ $contrast: boolean }>`
       : 'transparent'};
 `;
 
+const StoryDemoContainerStyled = styled(StoryDemoContainer)`
+  height: 200px;
+  justify-content: flex-start;
+`;
+
 export const AccordionExample = (args: AccordionProps) => (
   <Surface $contrast={args.appearance === 'ghost'}>
     <Accordion {...args} />
@@ -24,7 +29,7 @@ export const AccordionExample = (args: AccordionProps) => (
 );
 
 export const AccordionChevronLeftTemplate = (args: AccordionProps) => (
-  <StoryDemoContainer $direction="column" $gap="16px" $withBackground={false}>
+  <StoryDemoContainerStyled $direction="column" $gap="16px" $withBackground={false}>
     <StoryDemoDescription>
       По умолчанию шеврон расположен справа. Чтобы показать его слева, задайте секции{' '}
       <code>chevronPosition="left"</code>.
@@ -34,5 +39,5 @@ export const AccordionChevronLeftTemplate = (args: AccordionProps) => (
         Выберите удобный способ доставки при оформлении заказа.
       </Accordion.Item>
     </AccordionExample>
-  </StoryDemoContainer>
+  </StoryDemoContainerStyled>
 );
