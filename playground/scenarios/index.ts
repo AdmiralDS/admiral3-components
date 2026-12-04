@@ -12,6 +12,8 @@ import { dividerScenarios } from './divider';
 import { fieldSetScenarios } from './field-set';
 import { formItemScenarios } from './form-item';
 import { hintScenarios } from './hint';
+import { inlineEditScenarios } from './inline-edit';
+import { inlineEditAreaScenarios } from './inline-edit-area';
 import { inputScenarios } from './input';
 import { inputSliderScenarios } from './input-slider';
 import { inputSliderRangeScenarios } from './input-slider-range';
@@ -55,6 +57,8 @@ export const playgroundScenarios = [
   ...fieldSetScenarios,
   ...formItemScenarios,
   ...hintScenarios,
+  ...inlineEditScenarios,
+  ...inlineEditAreaScenarios,
   ...inputScenarios,
   ...inputSliderScenarios,
   ...inputSliderRangeScenarios,
