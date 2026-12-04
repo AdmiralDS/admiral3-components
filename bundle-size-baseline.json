@@ -1,7 +1,10 @@
 {
   "components": {
+    "accordion": {
+      "rawBytes": 8277
+    },
     "avatar": {
-      "rawBytes": 19190
+      "rawBytes": 19194
     },
     "badge": {
       "rawBytes": 3394
@@ -16,10 +19,10 @@
       "rawBytes": 6735
     },
     "check-box": {
-      "rawBytes": 12115
+      "rawBytes": 12111
     },
     "chips": {
-      "rawBytes": 33002
+      "rawBytes": 33003
     },
     "divider": {
       "rawBytes": 1543
@@ -34,16 +37,16 @@
       "rawBytes": 9796
     },
     "hint": {
-      "rawBytes": 14813
+      "rawBytes": 14817
     },
     "input": {
       "rawBytes": 24085
     },
     "input-slider": {
-      "rawBytes": 43665
+      "rawBytes": 43664
     },
     "input-slider-range": {
-      "rawBytes": 48132
+      "rawBytes": 48134
     },
     "link": {
       "rawBytes": 2676
@@ -52,7 +55,7 @@
       "rawBytes": 4030
     },
     "pills": {
-      "rawBytes": 23817
+      "rawBytes": 23821
     },
     "progress-header": {
       "rawBytes": 2489
@@ -64,22 +67,22 @@
       "rawBytes": 2252
     },
     "radio-button": {
-      "rawBytes": 9124
+      "rawBytes": 9120
     },
     "skeleton": {
       "rawBytes": 1298
     },
     "slider": {
-      "rawBytes": 28181
+      "rawBytes": 28178
     },
     "slider-range": {
-      "rawBytes": 28786
+      "rawBytes": 28785
     },
     "spinner": {
       "rawBytes": 6566
     },
     "stepper": {
-      "rawBytes": 35100
+      "rawBytes": 35099
     },
     "stepper-progress": {
       "rawBytes": 5959
@@ -94,7 +97,7 @@
       "rawBytes": 7700
     },
     "tooltip": {
-      "rawBytes": 10939
+      "rawBytes": 10943
     }
   },
   "version": 1

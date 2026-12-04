@@ -10,6 +10,10 @@
       "import": "./dist/index.js"
     },
     "./package.json": "./package.json",
+    "./accordion": {
+      "types": "./dist/components/Accordion/index.d.ts",
+      "import": "./dist/components/Accordion/index.js"
+    },
     "./avatar": {
       "types": "./dist/components/Avatar/index.d.ts",
       "import": "./dist/components/Avatar/index.js"

@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 
+import { accordionScenarios } from './accordion';
 import { avatarScenarios } from './avatar';
 import { badgeScenarios } from './badge';
 import { badgeDotScenarios } from './badge-dot';
@@ -42,6 +43,7 @@ export type PlaygroundScenario = {
 };
 
 export const playgroundScenarios = [
+  ...accordionScenarios,
   ...avatarScenarios,
   ...badgeScenarios,
   ...badgeDotScenarios,
