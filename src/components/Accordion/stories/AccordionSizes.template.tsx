@@ -20,6 +20,11 @@ const Surface = styled.div<{ $contrast: boolean }>`
       : 'transparent'};
 `;
 
+const StoryDemoContainerStyled = styled(StoryDemoContainer)`
+  height: 500px;
+  justify-content: flex-start;
+`;
+
 export const AccordionExample = (args: AccordionProps) => (
   <Surface $contrast={args.appearance === 'ghost'}>
     <Accordion {...args} />
@@ -27,7 +32,7 @@ export const AccordionExample = (args: AccordionProps) => (
 );
 
 export const AccordionSizesTemplate = (args: AccordionProps) => (
-  <StoryDemoContainer $direction="column" $gap="16px" $withBackground={false}>
+  <StoryDemoContainerStyled $direction="column" $gap="16px" $withBackground={false}>
     {ACCORDION_DIMENSIONS.map((dimension) => (
       <Fragment key={dimension}>
         <StoryDemoDescription $textAlign="start" style={{ width: '100%' }}>
@@ -41,5 +46,5 @@ export const AccordionSizesTemplate = (args: AccordionProps) => (
         </AccordionExample>
       </Fragment>
     ))}
-  </StoryDemoContainer>
+  </StoryDemoContainerStyled>
 );
