@@ -6,8 +6,8 @@ import type { ButtonColorMode } from '../types';
 export const ghostAppearanceMixin = css<{ $colorMode: ButtonColorMode }>`
   background-color: ${(p) => ghostColors[p.$colorMode].background};
   color: ${(p) => ghostColors[p.$colorMode].color};
-  &&& *[fill^='#'] {
-    fill: ${(p) => ghostColors[p.$colorMode].color};
+  &&& svg:not([data-spinner-icon]) {
+    color: ${(p) => ghostColors[p.$colorMode].iconColor};
   }
 
   &&&:hover:not(:disabled):not([aria-disabled]) {
@@ -22,8 +22,8 @@ export const ghostAppearanceMixin = css<{ $colorMode: ButtonColorMode }>`
   &&&:disabled {
     background-color: ${(p) => ghostColors[p.$colorMode].backgroundDisabled};
     color: ${(p) => ghostColors[p.$colorMode].colorDisabled};
-    &&& *[fill^='#'] {
-      fill: ${(p) => ghostColors[p.$colorMode].colorDisabled};
+    &&& svg:not([data-spinner-icon]) {
+      color: ${(p) => ghostColors[p.$colorMode].colorDisabled};
     }
   }
 `;

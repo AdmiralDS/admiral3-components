@@ -24,6 +24,12 @@ const resolveToken = (token: (context: ExecutionContext) => string, theme = them
   token({ theme } as ExecutionContext);
 
 describe('SpinnerIcon', () => {
+  it('marks the spinner SVG', () => {
+    render(<SpinnerIcon data-testid="spinner-icon" />);
+
+    expect(screen.getByTestId('spinner-icon')).toHaveAttribute('data-spinner-icon', '');
+  });
+
   afterEach(() => {
     cleanup();
   });

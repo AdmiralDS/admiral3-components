@@ -34,9 +34,6 @@ export const getSolidDisabledText = (props: ExecutionContext & SolidAppearancePr
 export const solidAppearanceMixin = css<SolidAppearanceProps>`
   background-color: ${(p) => solidColors[p.$colorMode].background(p)};
   color: ${(p) => solidColors[p.$colorMode].color(p)};
-  &&& *[fill^='#'] {
-    fill: ${(p) => solidColors[p.$colorMode].color(p)};
-  }
 
   &&&:hover:not(:disabled):not([aria-disabled]) {
     background-color: ${(p) => solidColors[p.$colorMode].backgroundHover};
@@ -50,8 +47,5 @@ export const solidAppearanceMixin = css<SolidAppearanceProps>`
   &&&:disabled {
     background-color: ${getDisabledBackground};
     color: ${getSolidDisabledText};
-    &&& *[fill^='#'] {
-      fill: ${getSolidDisabledText};
-    }
   }
 `;
