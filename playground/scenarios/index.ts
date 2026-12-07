@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 
+import { accordionScenarios } from './accordion';
 import { avatarScenarios } from './avatar';
 import { badgeScenarios } from './badge';
 import { badgeDotScenarios } from './badge-dot';
@@ -27,6 +28,7 @@ import { sliderScenarios } from './slider';
 import { sliderRangeScenarios } from './slider-range';
 import { spinnerScenarios } from './spinner';
 import { stepperScenarios } from './stepper';
+import { stepperProgressScenarios } from './stepper-progress';
 import { tagScenarios } from './tag';
 import { textAreaScenarios } from './text-area';
 import { toggleScenarios } from './toggle';
@@ -42,6 +44,7 @@ export type PlaygroundScenario = {
 };
 
 export const playgroundScenarios = [
+  ...accordionScenarios,
   ...avatarScenarios,
   ...badgeScenarios,
   ...badgeDotScenarios,
@@ -69,6 +72,7 @@ export const playgroundScenarios = [
   ...sliderRangeScenarios,
   ...spinnerScenarios,
   ...stepperScenarios,
+  ...stepperProgressScenarios,
   ...tagScenarios,
   ...textAreaScenarios,
   ...toggleScenarios,

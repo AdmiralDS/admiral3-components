@@ -1,10 +1,12 @@
 import type { PlaygroundScenario } from '../index';
+import { AccordionVisualTemplate } from './AccordionVisual.template';
 import { AvatarVisualTemplate } from './AvatarVisual.template';
 import { BadgeDotVisualTemplate } from './BadgeDotVisual.template';
 import { BadgeVisualTemplate } from './BadgeVisual.template';
 import { ButtonGroupVisualTemplate } from './ButtonGroupVisual.template';
 import { ButtonVisualTemplate } from './ButtonVisual.template';
 import { CheckBoxVisualTemplate } from './CheckBoxVisual.template';
+import { ChipVisualTemplate } from './ChipVisual.template';
 import { DividerVisualTemplate } from './DividerVisual.template';
 import { FieldSetVisualTemplate } from './FieldSetVisual.template';
 import { FilterChipsVisualTemplate } from './FilterChipsVisual.template';
@@ -27,6 +29,7 @@ import { SkeletonVisualTemplate } from './SkeletonVisual.template';
 import { SliderRangeVisualTemplate } from './SliderRangeVisual.template';
 import { SliderVisualTemplate } from './SliderVisual.template';
 import { SpinnerVisualTemplate } from './SpinnerVisual.template';
+import { StepperProgressVisualTemplate } from './StepperProgressVisual.template';
 import { StepperVisualTemplate } from './StepperVisual.template';
 import { TagVisualTemplate } from './TagVisual.template';
 import { TextAreaVisualTemplate } from './TextAreaVisual.template';
@@ -34,6 +37,12 @@ import { ToggleVisualTemplate } from './ToggleVisual.template';
 import { TooltipVisualTemplate } from './TooltipVisual.template';
 
 export const visualScenarios: PlaygroundScenario[] = [
+  {
+    id: VISUAL_SCENARIO_IDS.accordion,
+    title: 'Visual / Accordion',
+    visual: true,
+    render: () => <AccordionVisualTemplate />,
+  },
   { id: VISUAL_SCENARIO_IDS.avatar, title: 'Visual / Avatar', visual: true, render: () => <AvatarVisualTemplate /> },
   { id: VISUAL_SCENARIO_IDS.badge, title: 'Visual / Badge', visual: true, render: () => <BadgeVisualTemplate /> },
   {
@@ -55,6 +64,7 @@ export const visualScenarios: PlaygroundScenario[] = [
     visual: true,
     render: () => <CheckBoxVisualTemplate />,
   },
+  { id: VISUAL_SCENARIO_IDS.chip, title: 'Visual / Chip', visual: true, render: () => <ChipVisualTemplate /> },
   { id: VISUAL_SCENARIO_IDS.divider, title: 'Visual / Divider', visual: true, render: () => <DividerVisualTemplate /> },
   {
     id: VISUAL_SCENARIO_IDS.fieldSet,
@@ -137,6 +147,12 @@ export const visualScenarios: PlaygroundScenario[] = [
   },
   { id: VISUAL_SCENARIO_IDS.spinner, title: 'Visual / Spinner', visual: true, render: () => <SpinnerVisualTemplate /> },
   { id: VISUAL_SCENARIO_IDS.stepper, title: 'Visual / Stepper', visual: true, render: () => <StepperVisualTemplate /> },
+  {
+    id: VISUAL_SCENARIO_IDS.stepperProgress,
+    title: 'Visual / StepperProgress',
+    visual: true,
+    render: () => <StepperProgressVisualTemplate />,
+  },
   { id: VISUAL_SCENARIO_IDS.tag, title: 'Visual / Tag', visual: true, render: () => <TagVisualTemplate /> },
   {
     id: VISUAL_SCENARIO_IDS.textArea,

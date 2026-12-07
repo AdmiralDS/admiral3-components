@@ -34,7 +34,7 @@ const isVisible = (element: HTMLElement) => {
 };
 
 /** Проверяет вычисленный tabIndex и состояния, исключающие элемент вместе с его поддеревом из навигации. */
-const isTabbable = (element: HTMLElement) =>
+export const isTabbable = (element: HTMLElement) =>
   element.tabIndex >= 0 &&
   !element.hidden &&
   !element.matches(':disabled') &&

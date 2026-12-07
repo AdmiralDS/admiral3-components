@@ -10,6 +10,10 @@
       "import": "./dist/index.js"
     },
     "./package.json": "./package.json",
+    "./accordion": {
+      "types": "./dist/components/Accordion/index.d.ts",
+      "import": "./dist/components/Accordion/index.js"
+    },
     "./avatar": {
       "types": "./dist/components/Avatar/index.d.ts",
       "import": "./dist/components/Avatar/index.js"
@@ -117,6 +121,10 @@
     "./stepper": {
       "types": "./dist/components/Stepper/index.d.ts",
       "import": "./dist/components/Stepper/index.js"
+    },
+    "./stepper-progress": {
+      "types": "./dist/components/StepperProgress/index.d.ts",
+      "import": "./dist/components/StepperProgress/index.js"
     },
     "./tag": {
       "types": "./dist/components/Tag/index.d.ts",
