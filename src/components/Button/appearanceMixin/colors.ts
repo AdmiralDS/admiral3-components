@@ -9,10 +9,11 @@ type ColorSet =
   | 'backgroundDisabled'
   | 'color'
   | 'colorDisabled'
+  | 'iconColor'
   | 'border'
   | 'borderDisabled';
 type OutlineColorSet = ColorSet;
-type SolidColorSet = Exclude<ColorSet, 'border' | 'borderDisabled'>;
+type SolidColorSet = Exclude<ColorSet, 'iconColor' | 'border' | 'borderDisabled'>;
 type FlatColorSet = Exclude<ColorSet, 'border' | 'borderDisabled'>;
 type GhostColorSet = Exclude<ColorSet, 'border' | 'borderDisabled'>;
 
@@ -68,6 +69,7 @@ const flatWithColoredMode: Record<FlatColorSet, CssToken> = {
     '--admiral-color-neutral-text-disable-rest',
     (theme) => theme.color.neutral.text.disable.rest,
   ),
+  iconColor: cssToken('--admiral-color-primary-text-1-rest', (theme) => theme.color.primary.text._1.rest),
 };
 
 /** apperance='flat и colorMode='neutral' */
@@ -90,6 +92,7 @@ const flatWithNeutralMode: Record<FlatColorSet, CssToken> = {
     '--admiral-color-neutral-text-disable-rest',
     (theme) => theme.color.neutral.text.disable.rest,
   ),
+  iconColor: cssToken('--admiral-color-neutral-text-2-rest', (theme) => theme.color.neutral.text._2.rest),
 };
 
 /** apperance='flat и colorMode='staticWhite' */
@@ -114,6 +117,10 @@ const flatWithStaticWhiteMode: Record<FlatColorSet, CssToken> = {
   colorDisabled: cssToken(
     '--admiral-color-neutral-text-static-white-disable',
     (theme) => theme.color.neutral.text.staticWhite.disable,
+  ),
+  iconColor: cssToken(
+    '--admiral-color-neutral-text-static-white-2',
+    (theme) => theme.color.neutral.text.staticWhite._2,
   ),
 };
 
@@ -142,6 +149,7 @@ const outlineWithColoredMode: Record<OutlineColorSet, CssToken> = {
     '--admiral-color-neutral-text-disable-rest',
     (theme) => theme.color.neutral.text.disable.rest,
   ),
+  iconColor: cssToken('--admiral-color-primary-text-1-rest', (theme) => theme.color.primary.text._1.rest),
 };
 
 /** apperance='outline и colorMode='neutral' */
@@ -169,6 +177,7 @@ const outlineWithNeutralMode: Record<OutlineColorSet, CssToken> = {
     '--admiral-color-neutral-text-disable-rest',
     (theme) => theme.color.neutral.text.disable.rest,
   ),
+  iconColor: cssToken('--admiral-color-neutral-text-2-rest', (theme) => theme.color.neutral.text._2.rest),
 };
 
 /** apperance='outline и colorMode='staticWhite' */
@@ -202,6 +211,10 @@ const outlineWithStaticWhiteMode: Record<OutlineColorSet, CssToken> = {
     '--admiral-color-neutral-text-static-white-disable',
     (theme) => theme.color.neutral.text.staticWhite.disable,
   ),
+  iconColor: cssToken(
+    '--admiral-color-neutral-text-static-white-2',
+    (theme) => theme.color.neutral.text.staticWhite._2,
+  ),
 };
 
 /** apperance='ghost и colorMode='colored' */
@@ -227,6 +240,7 @@ const ghostWithColoredMode: Record<GhostColorSet, CssToken> = {
     '--admiral-color-neutral-text-disable-rest',
     (theme) => theme.color.neutral.text.disable.rest,
   ),
+  iconColor: cssToken('--admiral-color-primary-text-1-rest', (theme) => theme.color.primary.text._1.rest),
 };
 
 /** apperance='ghost и colorMode='neutral' */
@@ -252,6 +266,7 @@ const ghostWithNeutralMode: Record<GhostColorSet, CssToken> = {
     '--admiral-color-neutral-text-disable-rest',
     (theme) => theme.color.neutral.text.disable.rest,
   ),
+  iconColor: cssToken('--admiral-color-neutral-text-2-rest', (theme) => theme.color.neutral.text._2.rest),
 };
 
 export const solidColors: Record<ButtonColorMode, Record<SolidColorSet, CssToken>> = {
