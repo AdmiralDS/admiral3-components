@@ -40,6 +40,11 @@ const DeliveryForm = styled.form`
   gap: 12px;
 `;
 
+const StoryDemoContainerStyled = styled(StoryDemoContainer)`
+  height: 500px;
+  justify-content: flex-start;
+`;
+
 export const AccordionExample = (args: AccordionProps) => (
   <Surface $contrast={args.appearance === 'ghost'}>
     <Accordion {...args} />
@@ -50,7 +55,7 @@ export const AccordionPlaygroundTemplate = (args: AccordionProps) => {
   const postalCodeId = useId();
 
   return (
-    <StoryDemoContainer $direction="column" $gap="16px" $withBackground={false}>
+    <StoryDemoContainerStyled $direction="column" $gap="16px" $withBackground={false}>
       <StoryDemoDescription>
         Аккордеон — вертикальный список заголовков, которые, при нажатии, показывают контент находящийся под ними
       </StoryDemoDescription>
@@ -76,6 +81,6 @@ export const AccordionPlaygroundTemplate = (args: AccordionProps) => {
         </Accordion.Item>
         <Accordion.Item title="Возврат">Оформите возврат в личном кабинете.</Accordion.Item>
       </AccordionExample>
-    </StoryDemoContainer>
+    </StoryDemoContainerStyled>
   );
 };
