@@ -8,7 +8,7 @@ const planets = [
   { value: 'jupiter', label: 'Юпитер' },
 ];
 
-export const FilterChipsScenario = ({
+export const FilterChipsDirtyTemplate = ({
   disabled = false,
   readOnly = false,
 }: {

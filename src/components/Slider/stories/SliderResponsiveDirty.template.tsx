@@ -10,7 +10,7 @@ const Layout = styled.div`
   min-width: 0;
 `;
 
-export const SliderResponsiveTemplate = () => (
+export const SliderResponsiveDirtyTemplate = () => (
   <Layout data-testid="responsive-host">
     <Slider label="Громкость" defaultValue={50} data-testid="continuous" />
     <Slider label="Шаги" defaultValue={50} marks={[0, 25, 50, 75, 100]} data-testid="steps" />
