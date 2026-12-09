@@ -1,5 +1,5 @@
 import type { PlaygroundScenario } from './index';
-import { InlineEditBlurTemplate } from './inline-edit-blur.template';
+import { InlineEditDirtyTemplate } from '../../src/components/InlineEdit/stories/InlineEditDirty.template';
 import { InlineEditAreaPlaygroundTemplate } from '../../src/components/InlineEditArea/stories/InlineEditAreaPlayground.template';
 
 export const inlineEditAreaScenarios: PlaygroundScenario[] = [
@@ -19,6 +19,6 @@ export const inlineEditAreaScenarios: PlaygroundScenario[] = [
   {
     id: 'inline-edit-area/blur',
     title: 'InlineEditArea Blur',
-    render: () => <InlineEditBlurTemplate multiline />,
+    render: () => <InlineEditDirtyTemplate multiline />,
   },
 ];

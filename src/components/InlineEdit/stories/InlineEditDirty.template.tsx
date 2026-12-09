@@ -13,7 +13,7 @@ const EditorRow = styled.div`
 type BlurBehavior = NonNullable<InlineEditProps['blurBehavior']>;
 type InvalidBlurBehavior = NonNullable<InlineEditProps['invalidBlurBehavior']>;
 
-export function InlineEditBlurTemplate({ multiline = false }: { multiline?: boolean }) {
+export function InlineEditDirtyTemplate({ multiline = false }: { multiline?: boolean }) {
   const [blurBehavior, setBlurBehavior] = useState<BlurBehavior>('cancel');
   const [invalidBlurBehavior, setInvalidBlurBehavior] = useState<InvalidBlurBehavior>('keepOpen');
   const [clicks, setClicks] = useState(0);
