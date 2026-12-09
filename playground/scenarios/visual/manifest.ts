@@ -17,6 +17,7 @@ export const VISUAL_SCENARIO_IDS = {
   inputSliderRange: 'visual/input-slider-range',
   link: 'visual/link',
   list: 'visual/list',
+  modal: 'visual/modal',
   pills: 'visual/pills',
   progressHeader: 'visual/progress-header',
   progressPage: 'visual/progress-page',

@@ -18,6 +18,7 @@ import { inputSliderRangeScenarios } from './input-slider-range';
 import { integrationScenarios } from './integration';
 import { linkScenarios } from './link';
 import { listScenarios } from './list';
+import { modalScenarios } from './modal';
 import { pillsScenarios } from './pills';
 import { progressHeaderScenarios } from './progress-header';
 import { progressPageScenarios } from './progress-page';
@@ -61,6 +62,7 @@ export const playgroundScenarios = [
   ...integrationScenarios,
   ...linkScenarios,
   ...listScenarios,
+  ...modalScenarios,
   ...pillsScenarios,
   ...progressHeaderScenarios,
   ...progressPageScenarios,
