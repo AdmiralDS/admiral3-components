@@ -16,6 +16,7 @@ export * from './components/InputSlider';
 export * from './components/InputSliderRange';
 export * from './components/Link';
 export * from './components/List';
+export * from './components/Modal';
 export * from './components/Pills';
 export * from './components/ProgressHeader';
 export * from './components/ProgressPage';
