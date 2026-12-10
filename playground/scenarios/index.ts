@@ -11,6 +11,8 @@ import { chipsScenarios } from './chips';
 import { dividerScenarios } from './divider';
 import { dropdownScenarios } from './dropdown';
 import { fieldSetScenarios } from './field-set';
+import { fileItemScenarios } from './file-item';
+import { fileUploaderScenarios } from './file-uploader';
 import { formItemScenarios } from './form-item';
 import { hintScenarios } from './hint';
 import { inlineEditScenarios } from './inline-edit';
@@ -57,6 +59,8 @@ export const playgroundScenarios = [
   ...dividerScenarios,
   ...dropdownScenarios,
   ...fieldSetScenarios,
+  ...fileItemScenarios,
+  ...fileUploaderScenarios,
   ...formItemScenarios,
   ...hintScenarios,
   ...inlineEditScenarios,

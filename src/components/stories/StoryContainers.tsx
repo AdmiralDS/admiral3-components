@@ -24,6 +24,13 @@ export const StoryDemoContainer = styled.div<StoryDemoContainerProps>`
     `}
 `;
 
+export const StoryDemoGrid = styled.div<{ $maxWidth?: string }>`
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: ${({ $maxWidth = '480px' }) => $maxWidth};
+`;
+
 export const StoryDemoItem = styled.div`
   display: flex;
   inline-size: 320px;

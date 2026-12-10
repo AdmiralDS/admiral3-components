@@ -54,6 +54,10 @@
       "types": "./dist/components/FieldSet/index.d.ts",
       "import": "./dist/components/FieldSet/index.js"
     },
+    "./file-uploader": {
+      "types": "./dist/components/FileUploader/index.d.ts",
+      "import": "./dist/components/FileUploader/index.js"
+    },
     "./form-item": {
       "types": "./dist/components/FormItem/index.d.ts",
       "import": "./dist/components/FormItem/index.js"
