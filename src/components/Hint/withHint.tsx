@@ -1,4 +1,4 @@
-import type { ComponentRef, ComponentType } from 'react';
+import type { ComponentRef, ComponentType, PointerEventHandler } from 'react';
 import { forwardRef, useCallback } from 'react';
 
 import { Hint } from './Hint';
@@ -49,6 +49,15 @@ export function withHint<T extends object>(Component: ComponentType<T>) {
       const content = renderContent();
       const hasContent = hasSlotContent(content);
       const sourceProps = componentProps as Record<string, unknown>;
+      const sourceOnPointerDownCapture = sourceProps.onPointerDownCapture as
+        | PointerEventHandler<TargetElement>
+        | undefined;
+      const handlePointerDownCapture: PointerEventHandler<TargetElement> | undefined = triggerProps.onPointerDownCapture
+        ? (event) => {
+            triggerProps.onPointerDownCapture?.(event);
+            sourceOnPointerDownCapture?.(event);
+          }
+        : sourceOnPointerDownCapture;
       const mergeIds = (current: unknown, added: unknown) =>
         [current, added].filter((value): value is string => typeof value === 'string' && value.length > 0).join(' ') ||
         undefined;
@@ -56,6 +65,7 @@ export function withHint<T extends object>(Component: ComponentType<T>) {
       const wrappedComponentProps = {
         ...componentProps,
         ref: mergedTargetRef,
+        onPointerDownCapture: handlePointerDownCapture,
         id: triggerId,
         'aria-describedby': mergeIds(sourceProps['aria-describedby'], hasContent && triggerProps['aria-describedby']),
         'aria-controls': mergeIds(sourceProps['aria-controls'], hasContent && triggerProps['aria-controls']),

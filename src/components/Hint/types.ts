@@ -3,6 +3,7 @@ import type {
   ButtonHTMLAttributes,
   CSSProperties,
   HTMLAttributes,
+  PointerEventHandler,
   ReactNode,
   Ref,
   RefCallback,
@@ -62,6 +63,7 @@ export interface UseHintResult<T extends HTMLElement = HTMLElement> {
    */
   triggerProps: {
     ref: RefCallback<T>;
+    onPointerDownCapture?: PointerEventHandler<T>;
     id?: string;
     'aria-describedby'?: AriaAttributes['aria-describedby'];
     'aria-expanded'?: AriaAttributes['aria-expanded'];
@@ -71,6 +73,7 @@ export interface UseHintResult<T extends HTMLElement = HTMLElement> {
   /** Готовые свойства, связывающие Hint с элементом позиционирования. */
   hintProps: {
     ref: RefCallback<HTMLDivElement>;
+    onPointerDownCapture?: PointerEventHandler<HTMLDivElement>;
     id: string;
     targetElement: Element | null;
     showCloseIcon?: boolean;
