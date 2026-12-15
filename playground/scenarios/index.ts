@@ -8,6 +8,7 @@ import { buttonScenarios } from './button';
 import { buttonGroupScenarios } from './button-group';
 import { checkBoxScenarios } from './check-box';
 import { chipsScenarios } from './chips';
+import { contentSwitcherScenarios } from './content-switcher';
 import { dividerScenarios } from './divider';
 import { fieldSetScenarios } from './field-set';
 import { formItemScenarios } from './form-item';
@@ -53,6 +54,7 @@ export const playgroundScenarios = [
   ...buttonGroupScenarios,
   ...checkBoxScenarios,
   ...chipsScenarios,
+  ...contentSwitcherScenarios,
   ...dividerScenarios,
   ...fieldSetScenarios,
   ...formItemScenarios,
