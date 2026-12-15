@@ -7,6 +7,7 @@ export const VISUAL_SCENARIO_IDS = {
   buttonGroup: 'visual/button-group',
   checkBox: 'visual/check-box',
   chip: 'visual/chip',
+  contentSwitcher: 'visual/content-switcher',
   divider: 'visual/divider',
   fieldSet: 'visual/field-set',
   filterChips: 'visual/filter-chips',

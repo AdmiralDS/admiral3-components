@@ -7,6 +7,7 @@ import { ButtonGroupVisualTemplate } from './ButtonGroupVisual.template';
 import { ButtonVisualTemplate } from './ButtonVisual.template';
 import { CheckBoxVisualTemplate } from './CheckBoxVisual.template';
 import { ChipVisualTemplate } from './ChipVisual.template';
+import { ContentSwitcherVisualTemplate } from './ContentSwitcherVisual.template';
 import { DividerVisualTemplate } from './DividerVisual.template';
 import { FieldSetVisualTemplate } from './FieldSetVisual.template';
 import { FilterChipsVisualTemplate } from './FilterChipsVisual.template';
@@ -65,6 +66,12 @@ export const visualScenarios: PlaygroundScenario[] = [
     render: () => <CheckBoxVisualTemplate />,
   },
   { id: VISUAL_SCENARIO_IDS.chip, title: 'Visual / Chip', visual: true, render: () => <ChipVisualTemplate /> },
+  {
+    id: VISUAL_SCENARIO_IDS.contentSwitcher,
+    title: 'Visual / ContentSwitcher',
+    visual: true,
+    render: () => <ContentSwitcherVisualTemplate />,
+  },
   { id: VISUAL_SCENARIO_IDS.divider, title: 'Visual / Divider', visual: true, render: () => <DividerVisualTemplate /> },
   {
     id: VISUAL_SCENARIO_IDS.fieldSet,

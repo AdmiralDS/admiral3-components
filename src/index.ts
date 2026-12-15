@@ -6,6 +6,7 @@ export * from './components/Button';
 export * from './components/ButtonGroup';
 export * from './components/CheckBox';
 export * from './components/Chips';
+export * from './components/ContentSwitcher';
 export * from './components/Divider';
 export * from './components/FieldSet';
 export * from './components/FormItem';

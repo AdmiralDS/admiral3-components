@@ -24,6 +24,9 @@
     "chips": {
       "rawBytes": 33003
     },
+    "content-switcher": {
+      "rawBytes": 16355
+    },
     "divider": {
       "rawBytes": 1543
     },
