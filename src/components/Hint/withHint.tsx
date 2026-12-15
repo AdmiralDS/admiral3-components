@@ -23,6 +23,7 @@ export function withHint<T extends object>(Component: ComponentType<T>) {
         withDelay = false,
         hintRef,
         hintTargetElement,
+        hintContainer,
         hintPosition,
         hintStyles,
         closeButtonProps,
@@ -84,6 +85,7 @@ export function withHint<T extends object>(Component: ComponentType<T>) {
             <Hint
               {...hintProps}
               ref={mergedHintRef}
+              container={hintContainer}
               aria-labelledby={hintProps['aria-labelledby'] ? triggerId : undefined}
               hintPosition={hintPosition}
               hintStyles={hintStyles}

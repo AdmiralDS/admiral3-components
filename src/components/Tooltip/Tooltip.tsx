@@ -14,7 +14,7 @@ const stretchToViewportWidth = (floatingElement: HTMLElement) => {
 };
 
 export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
-  ({ children, dimension = 'm', targetElement, tooltipPosition, tooltipStyles, ...props }, ref) => {
+  ({ children, dimension = 'm', targetElement, container, tooltipPosition, tooltipStyles, ...props }, ref) => {
     const [floatingPortal, setFloatingPortal] = useState<HTMLDivElement | null>(null);
     const [tooltipElement, setTooltipElement] = useState<HTMLDivElement | null>(null);
     const [direction, setDirection] = useState<keyof typeof TOOLTIP_LAYOUTS>('bottom');
@@ -52,7 +52,12 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
     });
 
     return emptyContent || !targetElement ? null : (
-      <StyledPortal targetElement={targetElement} ref={setFloatingPortal} $flexDirection={layout.flexDirection}>
+      <StyledPortal
+        targetElement={targetElement}
+        container={container}
+        ref={setFloatingPortal}
+        $flexDirection={layout.flexDirection}
+      >
         <FakeTarget />
         <TooltipWrapper
           ref={mergedRef}

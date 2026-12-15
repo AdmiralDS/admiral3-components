@@ -24,6 +24,8 @@ export interface HintProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClose
   children?: ReactNode;
   /** Элемент, относительно которого позиционируется Hint. */
   targetElement: Element | null;
+  /** DOM-контейнер портала. Имеет приоритет над контейнером из PortalProvider. */
+  container?: HTMLElement | null;
   /** Предпочтительное направление открытия Hint. */
   hintPosition?: HintPosition;
   /** Пользовательские стили Hint. */
@@ -97,6 +99,8 @@ export interface WithHintProps {
    * относительно обёрнутого компонента. Не участвует в управлении видимостью Hint.
    */
   hintTargetElement?: Element | null;
+  /** DOM-контейнер портала Hint. Имеет приоритет над контейнером из PortalProvider. */
+  hintContainer?: HTMLElement | null;
   /** Предпочтительное направление открытия Hint. */
   hintPosition?: HintPosition;
   /** Пользовательские стили Hint. */

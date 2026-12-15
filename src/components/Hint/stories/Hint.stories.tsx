@@ -49,6 +49,7 @@ const meta = {
   argTypes: {
     hintPosition: { control: { type: 'inline-radio' }, options: HINT_TOOLTIP_POSITIONS },
     targetElement: { control: false },
+    container: { control: false },
     children: { control: false },
     showCloseIcon: {
       control: 'boolean',

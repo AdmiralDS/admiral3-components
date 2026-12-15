@@ -18,9 +18,12 @@ import { getHintTooltipDirection, type HintTooltipInternalPosition } from '../_i
 vi.mock('../_internal/FloatingPortal', async (importOriginal) => ({
   ...(await importOriginal()),
   getHintTooltipDirection: vi.fn(() => 'bottom'),
-  FloatingPortal: forwardRef<HTMLDivElement, React.ComponentProps<'div'> & { targetElement: Element | null }>(
-    ({ targetElement: _targetElement, ...props }, ref) => <div ref={ref} {...props} />,
-  ),
+  FloatingPortal: forwardRef<
+    HTMLDivElement,
+    React.ComponentProps<'div'> & { targetElement: Element | null; container?: HTMLElement | null }
+  >(({ targetElement: _targetElement, container, ...props }, ref) => (
+    <div ref={ref} data-portal-container={container?.id} {...props} />
+  )),
 }));
 
 const targetElement = document.createElement('button');
@@ -57,6 +60,22 @@ describe('Hint', () => {
   it('renders children in an accessible tooltip', () => {
     render(<Hint targetElement={targetElement}>Content</Hint>);
     expect(screen.getByRole('tooltip')).toHaveTextContent('Content');
+  });
+
+  it('passes the explicit portal container to FloatingPortal', () => {
+    const container = document.createElement('div');
+    container.id = 'hint-root';
+
+    render(
+      <Hint targetElement={targetElement} container={container}>
+        Content
+      </Hint>,
+    );
+
+    expect(screen.getByRole('tooltip').parentElement?.parentElement).toHaveAttribute(
+      'data-portal-container',
+      'hint-root',
+    );
   });
 
   it.each([0, <span key="node">Node content</span>])('renders valid falsy or React node content', (content) => {

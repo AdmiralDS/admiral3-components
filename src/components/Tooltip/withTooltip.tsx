@@ -22,6 +22,7 @@ export function withTooltip<T extends object>(Component: ComponentType<T>) {
         withDelay = false,
         tooltipRef,
         tooltipTargetElement,
+        tooltipContainer,
         tooltipPosition,
         tooltipDimension,
         tooltipStyles,
@@ -66,6 +67,7 @@ export function withTooltip<T extends object>(Component: ComponentType<T>) {
             <Tooltip
               {...tooltipProps}
               ref={mergedTooltipRef}
+              container={tooltipContainer}
               dimension={tooltipDimension}
               tooltipPosition={tooltipPosition}
               tooltipStyles={tooltipStyles}
