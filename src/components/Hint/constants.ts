@@ -2,7 +2,6 @@ import { getHintTooltipLayouts, type HintTooltipPositionConfig } from '../_inter
 
 export const HINT_OFFSET = 8;
 export const HINT_LAYOUTS = getHintTooltipLayouts(HINT_OFFSET);
-export const HINT_MOBILE_BREAKPOINT = 640;
 export const HINT_MAX_HEIGHT = 320;
 export const HINT_PADDING = '8px 0';
 export const HINT_CONTENT_PADDING = '4px 16px';

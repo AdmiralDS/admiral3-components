@@ -6,8 +6,8 @@ import type { ButtonColorMode } from '../types';
 export const flatAppearanceMixin = css<{ $buttonGroup?: boolean; $colorMode: ButtonColorMode }>`
   background-color: ${(p) => flatColors[p.$colorMode].background};
   color: ${(p) => flatColors[p.$colorMode].color};
-  &&& *[fill^='#'] {
-    fill: ${(p) => flatColors[p.$colorMode].color};
+  &&& svg:not([data-spinner-icon]) {
+    color: ${(p) => flatColors[p.$colorMode].iconColor};
   }
 
   &&&:hover:not(:disabled):not([aria-disabled]) {
@@ -23,8 +23,8 @@ export const flatAppearanceMixin = css<{ $buttonGroup?: boolean; $colorMode: But
     background-color: ${(p) =>
       (p.$buttonGroup ? flatColors[p.$colorMode].background : flatColors[p.$colorMode].backgroundDisabled)(p)};
     color: ${(p) => flatColors[p.$colorMode].colorDisabled};
-    &&& *[fill^='#'] {
-      fill: ${(p) => flatColors[p.$colorMode].colorDisabled};
+    &&& svg:not([data-spinner-icon]) {
+      color: ${(p) => flatColors[p.$colorMode].colorDisabled};
     }
   }
 `;

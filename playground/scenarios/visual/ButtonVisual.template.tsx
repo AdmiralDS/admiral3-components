@@ -90,10 +90,12 @@ const renderPresetAppearance = (appearance: ButtonAppearance) => {
                 colorMode={colorMode as Exclude<ButtonColorMode, 'staticWhite'>}
                 dimension={dimension}
               >
+                <ServiceCheckOutline />
                 Button
               </Button>
             ) : (
               <Button appearance={appearance} colorMode={colorMode} dimension={dimension}>
+                <ServiceCheckOutline />
                 Button
               </Button>
             )}

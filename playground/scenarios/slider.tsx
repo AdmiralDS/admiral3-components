@@ -1,12 +1,12 @@
 import type { PlaygroundScenario } from './index';
-import { SliderResponsiveTemplate } from './SliderResponsive.template';
+import { SliderResponsiveDirtyTemplate } from '../../src/components/Slider/stories/SliderResponsiveDirty.template';
 import { SliderStoryControlledTemplate as SliderControlledTemplate } from '../../src/components/Slider/stories/SliderStoryControlled.template';
 import { SliderStoryKeyboardTemplate as SliderKeyboardNavigationTemplate } from '../../src/components/Slider/stories/SliderStoryKeyboard.template';
 import { SliderStoryNativeFormTemplate as SliderNativeFormTemplate } from '../../src/components/Slider/stories/SliderStoryNativeForm.template';
 import { SliderStoryPlaygroundTemplate as SliderPlaygroundTemplate } from '../../src/components/Slider/stories/SliderStoryPlayground.template';
 
 export const sliderScenarios: PlaygroundScenario[] = [
-  { id: 'slider/responsive', title: 'Slider Responsive Layout', render: SliderResponsiveTemplate },
+  { id: 'slider/responsive', title: 'Slider Responsive Layout', render: SliderResponsiveDirtyTemplate },
   {
     id: 'slider/renderers',
     title: 'Slider Renderers',

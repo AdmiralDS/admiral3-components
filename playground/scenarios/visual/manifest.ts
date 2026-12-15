@@ -12,6 +12,8 @@ export const VISUAL_SCENARIO_IDS = {
   filterChips: 'visual/filter-chips',
   formItem: 'visual/form-item',
   hint: 'visual/hint',
+  inlineEdit: 'visual/inline-edit',
+  inlineEditArea: 'visual/inline-edit-area',
   input: 'visual/input',
   inputSlider: 'visual/input-slider',
   inputSliderRange: 'visual/input-slider-range',
