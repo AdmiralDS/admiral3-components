@@ -94,6 +94,10 @@
       "types": "./dist/components/Pills/index.d.ts",
       "import": "./dist/components/Pills/index.js"
     },
+    "./portal-provider": {
+      "types": "./dist/components/PortalProvider/index.d.ts",
+      "import": "./dist/components/PortalProvider/index.js"
+    },
     "./progress-header": {
       "types": "./dist/components/ProgressHeader/index.d.ts",
       "import": "./dist/components/ProgressHeader/index.js"

@@ -5,6 +5,8 @@ import { zIndex } from '@admiral-ds/admiral3-tokens';
 import { createPortal } from 'react-dom';
 import styled from 'styled-components';
 
+import { usePortalContainer } from './PortalContext';
+
 const FloatingPortalContainer = styled.div`
   pointer-events: none;
   position: fixed;
@@ -39,7 +41,8 @@ export interface FloatingPortalProps extends ComponentPropsWithoutRef<'div'> {
  */
 export const FloatingPortal = forwardRef<HTMLDivElement, FloatingPortalProps>(
   ({ targetElement, container, ...props }, ref) => {
-    const portalRoot = container ?? targetElement?.ownerDocument.body;
+    const providerContainer = usePortalContainer();
+    const portalRoot = container ?? providerContainer ?? targetElement?.ownerDocument.body;
 
     if (!portalRoot) return null;
 

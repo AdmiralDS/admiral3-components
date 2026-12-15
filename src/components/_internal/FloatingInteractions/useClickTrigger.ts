@@ -1,7 +1,7 @@
-import type { AriaAttributes, HTMLAttributes, RefCallback } from 'react';
+import type { AriaAttributes, HTMLAttributes, PointerEventHandler, RefCallback } from 'react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 
-import { isElementInside } from './utils';
+import { useClickOutside } from './useClickOutside';
 import { getNextTabbableElement, getTabbableElements } from '../../../utils/tabbableElements';
 
 const NATIVE_INTERACTIVE_SELECTOR = [
@@ -29,6 +29,7 @@ export interface UseClickTriggerResult<T extends HTMLElement = HTMLElement> {
   isVisible: boolean;
   triggerProps: {
     ref: RefCallback<T>;
+    onPointerDownCapture: PointerEventHandler<T>;
     id: string;
     'aria-expanded': AriaAttributes['aria-expanded'];
     'aria-controls': AriaAttributes['aria-controls'];
@@ -36,6 +37,7 @@ export interface UseClickTriggerResult<T extends HTMLElement = HTMLElement> {
   };
   floatingProps: {
     ref: RefCallback<HTMLDivElement>;
+    onPointerDownCapture: PointerEventHandler<HTMLDivElement>;
     id: string;
     targetElement: Element | null;
     showCloseIcon: true;
@@ -75,6 +77,7 @@ export const useClickTrigger = <T extends HTMLElement = HTMLElement>({
   const triggerId = useId();
 
   const hide = useCallback(() => setVisible(false), []);
+  const clickOutsideProps = useClickOutside({ ownerDocument, enabled: isVisible, onClickOutside: hide });
 
   /**
    * При закрытии через Escape, крестик или Shift+Tab пользователь должен вернуться
@@ -139,21 +142,10 @@ export const useClickTrigger = <T extends HTMLElement = HTMLElement>({
     };
   }, [isVisible, triggerElement]);
 
-  /**
-   * Пока floating-элемент открыт, закрывает его по Escape и по клику за пределами триггера
-   * и floating-элемента.
-   */
+  /** При открытом floating-элемент, закрывает его по Escape. */
   useEffect(() => {
     if (!isVisible || !ownerDocument) return;
 
-    const handleClick = (event: MouseEvent) => {
-      // TODO: Когда появится DropdownProvider и реестр вложенных floating-элементов, учитывать портальные
-      // dropdown внутри Hint как часть его интерактивной области. Сейчас такой dropdown находится вне
-      // floatingElement в DOM, поэтому клик по нему будет ошибочно воспринят как внешний и закроет Hint.
-      // Клики по триггеру и floating-элементу считаются внутренними. Отдельный targetElement
-      // сюда намеренно не входит: он используется только для позиционирования.
-      if (!isElementInside(triggerElement, event.target) && !isElementInside(floatingElement, event.target)) hide();
-    };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -161,13 +153,11 @@ export const useClickTrigger = <T extends HTMLElement = HTMLElement>({
       }
     };
 
-    ownerDocument.addEventListener('click', handleClick, { capture: true });
     ownerDocument.addEventListener('keydown', handleKeyDown);
     return () => {
-      ownerDocument.removeEventListener('click', handleClick, { capture: true });
       ownerDocument.removeEventListener('keydown', handleKeyDown);
     };
-  }, [closeAndFocusTrigger, floatingElement, hide, isVisible, ownerDocument, triggerElement]);
+  }, [closeAndFocusTrigger, isVisible, ownerDocument]);
 
   /**
    * После клавиатурного открытия переносит фокус на первый tabbable-элемент. Затем связывает
@@ -207,17 +197,19 @@ export const useClickTrigger = <T extends HTMLElement = HTMLElement>({
   const triggerProps = useMemo(
     () => ({
       ref: setTriggerElement,
+      onPointerDownCapture: clickOutsideProps.onPointerDownCapture as PointerEventHandler<T>,
       id: triggerId,
       'aria-expanded': isVisible,
       // Не ссылаемся на отсутствующий в DOM floating-элемент, пока он закрыт.
       'aria-controls': isVisible ? floatingId : undefined,
       'aria-haspopup': 'dialog' as const,
     }),
-    [floatingId, isVisible, triggerId],
+    [clickOutsideProps.onPointerDownCapture, floatingId, isVisible, triggerId],
   );
   const floatingProps = useMemo(
     () => ({
       ref: setFloatingElement,
+      onPointerDownCapture: clickOutsideProps.onPointerDownCapture,
       id: floatingId,
       targetElement: resolvedTargetElement,
       showCloseIcon: true as const,
@@ -226,7 +218,7 @@ export const useClickTrigger = <T extends HTMLElement = HTMLElement>({
       // Текст триггера становится доступным именем dialog.
       'aria-labelledby': triggerId,
     }),
-    [closeAndFocusTrigger, floatingId, resolvedTargetElement, triggerId],
+    [clickOutsideProps.onPointerDownCapture, closeAndFocusTrigger, floatingId, resolvedTargetElement, triggerId],
   );
 
   return { isVisible, triggerProps, floatingProps };

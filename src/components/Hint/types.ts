@@ -3,6 +3,7 @@ import type {
   ButtonHTMLAttributes,
   CSSProperties,
   HTMLAttributes,
+  PointerEventHandler,
   ReactNode,
   Ref,
   RefCallback,
@@ -23,6 +24,8 @@ export interface HintProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClose
   children?: ReactNode;
   /** Элемент, относительно которого позиционируется Hint. */
   targetElement: Element | null;
+  /** DOM-контейнер портала. Имеет приоритет над контейнером из PortalProvider. */
+  container?: HTMLElement | null;
   /** Предпочтительное направление открытия Hint. */
   hintPosition?: HintPosition;
   /** Пользовательские стили Hint. */
@@ -62,6 +65,7 @@ export interface UseHintResult<T extends HTMLElement = HTMLElement> {
    */
   triggerProps: {
     ref: RefCallback<T>;
+    onPointerDownCapture?: PointerEventHandler<T>;
     id?: string;
     'aria-describedby'?: AriaAttributes['aria-describedby'];
     'aria-expanded'?: AriaAttributes['aria-expanded'];
@@ -71,6 +75,7 @@ export interface UseHintResult<T extends HTMLElement = HTMLElement> {
   /** Готовые свойства, связывающие Hint с элементом позиционирования. */
   hintProps: {
     ref: RefCallback<HTMLDivElement>;
+    onPointerDownCapture?: PointerEventHandler<HTMLDivElement>;
     id: string;
     targetElement: Element | null;
     showCloseIcon?: boolean;
@@ -94,6 +99,8 @@ export interface WithHintProps {
    * относительно обёрнутого компонента. Не участвует в управлении видимостью Hint.
    */
   hintTargetElement?: Element | null;
+  /** DOM-контейнер портала Hint. Имеет приоритет над контейнером из PortalProvider. */
+  hintContainer?: HTMLElement | null;
   /** Предпочтительное направление открытия Hint. */
   hintPosition?: HintPosition;
   /** Пользовательские стили Hint. */
