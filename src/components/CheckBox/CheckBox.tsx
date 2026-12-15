@@ -1,14 +1,7 @@
 import { forwardRef, useContext, useLayoutEffect, useRef } from 'react';
 
-// Иконки отличаются от стандартных из пакета по path
-// поэтому для этого компонента выгружены отдельно по размерам
-import MinusMIcon from './assets/Minus_M.svg?react';
-import MinusSIcon from './assets/Minus_S.svg?react';
-import MinusXsIcon from './assets/Minus_XS.svg?react';
-import SuccessMIcon from './assets/Success_M.svg?react';
-import SuccessSIcon from './assets/Success_S.svg?react';
-import SuccessXsIcon from './assets/Success_XS.svg?react';
 import { CheckBoxGroupContext } from './CheckBoxGroupContext';
+import { CheckBoxMarkIcon } from './CheckBoxMarkIcon';
 import { Control, StyledCheckBox } from './style';
 import type { CheckBoxProps } from './types';
 import { refSetter } from '../../utils/refSetter';
@@ -17,18 +10,6 @@ import {
   SelectionControlLabelContent,
   SelectionControlNativeInput,
 } from '../_internal/InputAtoms';
-
-const SUCCESS_ICONS = {
-  m: SuccessMIcon,
-  s: SuccessSIcon,
-  xs: SuccessXsIcon,
-};
-
-const MINUS_ICONS = {
-  m: MinusMIcon,
-  s: MinusSIcon,
-  xs: MinusXsIcon,
-};
 
 /** Поле выбора с поддержкой checked, indeterminate, disabled, readOnly и error состояний. */
 export const CheckBox = forwardRef<HTMLInputElement, CheckBoxProps>(
@@ -63,7 +44,6 @@ export const CheckBox = forwardRef<HTMLInputElement, CheckBoxProps>(
     const defaultChecked = group ? undefined : defaultCheckedProp;
 
     const inputRef = useRef<HTMLInputElement | null>(null);
-    const StateIcon = indeterminate ? MINUS_ICONS[dimension] : SUCCESS_ICONS[dimension];
 
     const handleClick = (event: React.MouseEvent<HTMLInputElement>) => {
       if (readOnly) {
@@ -112,8 +92,8 @@ export const CheckBox = forwardRef<HTMLInputElement, CheckBoxProps>(
           onClick={handleClick}
           {...props}
         />
-        <Control $error={error} aria-hidden="true">
-          <StateIcon data-icon={indeterminate ? 'minus' : 'success'} />
+        <Control $dimension={dimension} $error={error} aria-hidden="true">
+          <CheckBoxMarkIcon dimension={dimension} indeterminate={indeterminate} />
         </Control>
         {children != null && (
           <SelectionControlLabelContent $hasExtraText={extraText != null} data-dimension={dimension}>

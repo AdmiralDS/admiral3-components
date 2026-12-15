@@ -104,6 +104,9 @@
     },
     "tooltip": {
       "rawBytes": 10943
+    },
+    "tree-view": {
+      "rawBytes": 24345
     }
   },
   "version": 1

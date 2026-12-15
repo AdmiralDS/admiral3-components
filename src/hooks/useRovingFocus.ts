@@ -1,6 +1,7 @@
 import {
   useCallback,
   useLayoutEffect,
+  useReducer,
   useRef,
   useState,
   type FocusEvent,
@@ -59,11 +60,6 @@ interface RegisteredItem<T extends HTMLElement, Id extends RovingFocusItemId> ex
   registrationId: number;
 }
 
-interface RegistryState<T extends HTMLElement, Id extends RovingFocusItemId> {
-  items: Map<Id, RegisteredItem<T, Id>>;
-  focusableItemId: Id | null;
-}
-
 const compareElements = (first: HTMLElement | null, second: HTMLElement | null) => {
   if (!first || !second || first === second) return 0;
   const position = first.compareDocumentPosition(second);
@@ -91,47 +87,31 @@ export const useRovingFocus = <T extends HTMLElement, Id extends RovingFocusItem
   const focusedItemIdRef = useRef<Id | null>(null);
   const focusTransferFromIdRef = useRef<Id | null>(null);
   const registrationCounterRef = useRef(0);
-  const registrationOwnersRef = useRef(new Map<Id, number>());
-  const entryItemIdRef = useRef(entryItemId);
+  const itemsRef = useRef(new Map<Id, RegisteredItem<T, Id>>());
   const availabilityRef = useRef(isItemAvailable);
   const synchronizeFocusRef = useRef<(() => void) | null>(null);
+  const [focusableItemId, setFocusableItemId] = useState<Id | null>(null);
+  const [, notifyRegistryChange] = useReducer((version: number) => version + 1, 0);
 
   // Настройки меняются независимо от времени жизни регистрации.
   useLayoutEffect(() => {
     availabilityRef.current = isItemAvailable;
-    entryItemIdRef.current = entryItemId;
-  }, [entryItemId, isItemAvailable]);
+  }, [isItemAvailable]);
 
   const checkItemAvailable = useCallback((item: RovingFocusItem<T, Id>) => availabilityRef.current(item), []);
-  const [registry, setRegistry] = useState<RegistryState<T, Id>>(() => ({
-    items: new Map(),
-    focusableItemId: null,
-  }));
-
-  const sortItems = useCallback(
-    (items: Iterable<RovingFocusItem<T, Id>>, availableOnly = false) => {
-      const itemList = Array.from(items);
+  const getItems = useCallback(
+    (availableOnly = false) => {
+      const itemList = Array.from(itemsRef.current.values());
       const itemsToSort = availableOnly ? itemList.filter(checkItemAvailable) : itemList;
       return itemsToSort.sort((first, second) => compareElements(first.ref.current, second.ref.current));
     },
     [checkItemAvailable],
   );
 
-  const normalizeRegistry = useCallback(
-    (items: Map<Id, RegisteredItem<T, Id>>, preferredId: Id | null): RegistryState<T, Id> => {
-      const availableItems = sortItems(items.values(), true);
-      const focusableItemId = availableItems.some((item) => item.id === preferredId)
-        ? preferredId
-        : (availableItems[0]?.id ?? null);
-      return { items, focusableItemId };
-    },
-    [sortItems],
-  );
-
   const registerItem = useCallback(
     (item: RovingFocusItem<T, Id>) => {
       const registrationId = ++registrationCounterRef.current;
-      registrationOwnersRef.current.set(item.id, registrationId);
+      itemsRef.current.set(item.id, { ...item, registrationId });
       const element = item.ref.current;
       const alreadyFocused = element?.ownerDocument.activeElement === element;
       if (alreadyFocused && checkItemAvailable(item)) {
@@ -139,80 +119,58 @@ export const useRovingFocus = <T extends HTMLElement, Id extends RovingFocusItem
         if (focusTransferFromIdRef.current === item.id) focusTransferFromIdRef.current = null;
       }
 
-      setRegistry((current) => {
-        const items = new Map(current.items);
-        items.set(item.id, { ...item, registrationId });
-        return normalizeRegistry(items, focusedItemIdRef.current ?? entryItemIdRef.current ?? current.focusableItemId);
-      });
+      notifyRegistryChange();
 
       return () => {
-        if (registrationOwnersRef.current.get(item.id) !== registrationId) return;
-        registrationOwnersRef.current.delete(item.id);
+        if (itemsRef.current.get(item.id)?.registrationId !== registrationId) return;
+        itemsRef.current.delete(item.id);
         if (focusedItemIdRef.current === item.id) {
           focusTransferFromIdRef.current = item.id;
           focusedItemIdRef.current = null;
         }
-        setRegistry((current) => {
-          if (current.items.get(item.id)?.registrationId !== registrationId) return current;
-          const items = new Map(current.items);
-          items.delete(item.id);
-          return normalizeRegistry(items, focusedItemIdRef.current ?? current.focusableItemId);
-        });
+        notifyRegistryChange();
       };
     },
-    [checkItemAvailable, normalizeRegistry],
+    [checkItemAvailable],
   );
 
-  const updateItem = useCallback(
-    (id: Id, state: Pick<RovingFocusItem<T, Id>, 'disabled'>) => {
-      if (state.disabled && focusedItemIdRef.current === id) {
-        focusTransferFromIdRef.current = id;
-        focusedItemIdRef.current = null;
-      }
-      setRegistry((current) => {
-        const item = current.items.get(id);
-        if (!item || item.disabled === state.disabled) return current;
-        const items = new Map(current.items);
-        items.set(id, { ...item, ...state });
-        return normalizeRegistry(items, focusedItemIdRef.current ?? entryItemIdRef.current ?? current.focusableItemId);
-      });
-    },
-    [normalizeRegistry],
-  );
+  const updateItem = useCallback((id: Id, state: Pick<RovingFocusItem<T, Id>, 'disabled'>) => {
+    const item = itemsRef.current.get(id);
+    if (!item || item.disabled === state.disabled) return;
+    if (state.disabled && focusedItemIdRef.current === id) {
+      focusTransferFromIdRef.current = id;
+      focusedItemIdRef.current = null;
+    }
+    itemsRef.current.set(id, { ...item, disabled: state.disabled });
+    notifyRegistryChange();
+  }, []);
 
   const synchronizeFocus = useCallback(() => {
-    const availableItems = sortItems(registry.items.values(), true);
+    const availableItems = getItems(true);
+    const pendingId = focusTransferFromIdRef.current;
+    const pendingElement = pendingId === null ? null : availableItems.find(({ id }) => id === pendingId)?.ref.current;
+    if (pendingElement?.contains(pendingElement.ownerDocument.activeElement)) {
+      focusedItemIdRef.current = pendingId;
+      focusTransferFromIdRef.current = null;
+    }
+
     const focusedItemId = focusedItemIdRef.current;
-    const registeredFocusedItem = focusedItemId === null ? undefined : registry.items.get(focusedItemId);
+    const registeredFocusedItem = focusedItemId === null ? undefined : itemsRef.current.get(focusedItemId);
     const focusedItem = availableItems.find((item) => item.id === focusedItemId);
     if (registeredFocusedItem && !focusedItem) {
       focusTransferFromIdRef.current = focusedItemId;
       focusedItemIdRef.current = null;
     }
 
-    const preferredId = focusedItem?.id ?? entryItemId ?? registry.focusableItemId;
-    const focusableItemId = availableItems.find((item) => item.id === preferredId)?.id ?? availableItems[0]?.id ?? null;
-    if (focusableItemId !== registry.focusableItemId) {
-      // Доступность зависит от DOM и проверяется после commit. Без изменений ререндер не нужен.
-      setRegistry((current) => {
-        const next = normalizeRegistry(
-          current.items,
-          focusedItemIdRef.current ?? entryItemId ?? current.focusableItemId,
-        );
-        return next.focusableItemId === current.focusableItemId ? current : next;
-      });
-    }
+    const entryItem = availableItems.find((item) => item.id === entryItemId) ?? availableItems[0];
+    const preferredId = focusedItem?.id ?? entryItemId ?? focusableItemId;
+    const nextFocusableId = availableItems.find((item) => item.id === preferredId)?.id ?? availableItems[0]?.id ?? null;
+    if (nextFocusableId !== focusableItemId) setFocusableItemId(nextFocusableId);
 
-    const previousItemId = focusTransferFromIdRef.current;
-    if (previousItemId === null) return;
-    const previousItem = registry.items.get(previousItemId);
-    // Обновление реестра из дочернего layout-эффекта может ещё ожидать следующего рендера.
-    if (previousItem && isItemAvailable(previousItem)) return;
-    focusTransferFromIdRef.current = null;
+    if (focusTransferFromIdRef.current === null) return;
 
     const container = containerRef.current;
-    const nextItem = availableItems.find((item) => item.id === entryItemId) ?? availableItems[0];
-    const nextElement = nextItem?.ref.current;
+    const nextElement = entryItem?.ref.current;
     if (!container) return;
     const activeElement = container.ownerDocument.activeElement;
     const focusMovedOutside =
@@ -220,29 +178,26 @@ export const useRovingFocus = <T extends HTMLElement, Id extends RovingFocusItem
       activeElement !== container.ownerDocument.body &&
       activeElement.isConnected &&
       !container.contains(activeElement);
-    if (focusMovedOutside) return;
-
-    if (nextItem && nextElement) {
-      nextElement.focus({ preventScroll });
-      focusedItemIdRef.current = nextItem.id;
-      onMoveFocus?.(nextItem);
-    } else {
-      fallbackRef?.current?.focus({ preventScroll });
+    if (focusMovedOutside) {
+      focusTransferFromIdRef.current = null;
+      return;
     }
-  }, [
-    containerRef,
-    entryItemId,
-    fallbackRef,
-    isItemAvailable,
-    normalizeRegistry,
-    onMoveFocus,
-    preventScroll,
-    registry,
-    sortItems,
-  ]);
+
+    if (entryItem && nextElement) {
+      focusTransferFromIdRef.current = null;
+      nextElement.focus({ preventScroll });
+      focusedItemIdRef.current = entryItem.id;
+      onMoveFocus?.(entryItem);
+    } else {
+      const fallbackElement = fallbackRef?.current;
+      if (!fallbackElement || !container.contains(fallbackElement)) focusTransferFromIdRef.current = null;
+      if (fallbackElement && activeElement !== fallbackElement) fallbackElement.focus({ preventScroll });
+    }
+  }, [containerRef, entryItemId, fallbackRef, focusableItemId, getItems, onMoveFocus, preventScroll]);
 
   useLayoutEffect(() => {
     synchronizeFocusRef.current = synchronizeFocus;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Tab-остановка зависит от смонтированных DOM-узлов и должна обновиться до отрисовки.
     synchronizeFocus();
   });
 
@@ -255,19 +210,20 @@ export const useRovingFocus = <T extends HTMLElement, Id extends RovingFocusItem
     return () => observer.disconnect();
   }, [containerRef]);
 
-  const getItems = useCallback(
-    (availableOnly = false) => sortItems(registry.items.values(), availableOnly),
-    [registry.items, sortItems],
-  );
-
   const getItemByTarget = useCallback(
     (target: EventTarget | null, availableOnly = true) => {
       const container = containerRef.current;
       const ownerWindow = container?.ownerDocument.defaultView;
       if (!ownerWindow || !(target instanceof ownerWindow.Node)) return undefined;
-      return getItems(availableOnly).find((item) => item.ref.current?.contains(target));
+      let firstMatch: RovingFocusItem<T, Id> | undefined;
+      for (const item of itemsRef.current.values()) {
+        const element = item.ref.current;
+        if (!element?.contains(target) || (availableOnly && !checkItemAvailable(item))) continue;
+        if (!firstMatch || compareElements(element, firstMatch.ref.current) < 0) firstMatch = item;
+      }
+      return firstMatch;
     },
-    [containerRef, getItems],
+    [containerRef, checkItemAvailable],
   );
 
   const onFocus = useCallback(
@@ -276,9 +232,7 @@ export const useRovingFocus = <T extends HTMLElement, Id extends RovingFocusItem
       if (!item) return;
       focusedItemIdRef.current = item.id;
       focusTransferFromIdRef.current = null;
-      setRegistry((current) =>
-        current.focusableItemId === item.id ? current : { ...current, focusableItemId: item.id },
-      );
+      setFocusableItemId(item.id);
     },
     [getItemByTarget],
   );
@@ -289,7 +243,9 @@ export const useRovingFocus = <T extends HTMLElement, Id extends RovingFocusItem
       // При замене или блокировке узла браузер может отправить blur без новой цели.
       // Сохраняем владельца фокуса до очистки регистрации и восстановления в layout-эффекте.
       const intentionalBlur =
-        event.relatedTarget !== null || (event.target.isConnected && item !== undefined && isItemAvailable(item));
+        event.target === fallbackRef?.current ||
+        event.relatedTarget !== null ||
+        (event.target.isConnected && item !== undefined && isItemAvailable(item));
       if (intentionalBlur) {
         if (item?.id === focusedItemIdRef.current) focusedItemIdRef.current = null;
         focusTransferFromIdRef.current = null;
@@ -297,10 +253,10 @@ export const useRovingFocus = <T extends HTMLElement, Id extends RovingFocusItem
       if (!event.currentTarget.contains(event.relatedTarget as Node | null) && entryItemId !== null) {
         const availableItems = getItems(true);
         const entryItem = availableItems.find((candidate) => candidate.id === entryItemId) ?? availableItems[0];
-        setRegistry((current) => ({ ...current, focusableItemId: entryItem?.id ?? null }));
+        setFocusableItemId(entryItem?.id ?? null);
       }
     },
-    [entryItemId, getItemByTarget, getItems, isItemAvailable],
+    [entryItemId, fallbackRef, getItemByTarget, getItems, isItemAvailable],
   );
 
   const onKeyDown = useCallback(
@@ -340,7 +296,7 @@ export const useRovingFocus = <T extends HTMLElement, Id extends RovingFocusItem
       if (!nextItem || !nextElement) return;
       event.preventDefault();
       focusedItemIdRef.current = nextItem.id;
-      setRegistry((current) => ({ ...current, focusableItemId: nextItem.id }));
+      setFocusableItemId(nextItem.id);
       nextElement.focus({ preventScroll });
       onMoveFocus?.(nextItem);
     },
@@ -348,12 +304,12 @@ export const useRovingFocus = <T extends HTMLElement, Id extends RovingFocusItem
   );
 
   return {
-    focusableItemId: registry.focusableItemId,
+    focusableItemId,
     registerItem,
     updateItem,
-    getItemTabIndex: (id) => (id === registry.focusableItemId ? 0 : -1),
+    getItemTabIndex: (id) => (id === focusableItemId ? 0 : -1),
     getItems,
-    getItemById: (id) => registry.items.get(id),
+    getItemById: (id) => itemsRef.current.get(id),
     getItemByTarget,
     onFocus,
     onBlur,

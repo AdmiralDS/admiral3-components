@@ -37,6 +37,7 @@ import { TagVisualTemplate } from './TagVisual.template';
 import { TextAreaVisualTemplate } from './TextAreaVisual.template';
 import { ToggleVisualTemplate } from './ToggleVisual.template';
 import { TooltipVisualTemplate } from './TooltipVisual.template';
+import { TreeViewVisualTemplate } from './TreeViewVisual.template';
 
 export const visualScenarios: PlaygroundScenario[] = [
   {
@@ -176,4 +177,10 @@ export const visualScenarios: PlaygroundScenario[] = [
   },
   { id: VISUAL_SCENARIO_IDS.toggle, title: 'Visual / Toggle', visual: true, render: () => <ToggleVisualTemplate /> },
   { id: VISUAL_SCENARIO_IDS.tooltip, title: 'Visual / Tooltip', visual: true, render: () => <TooltipVisualTemplate /> },
+  {
+    id: VISUAL_SCENARIO_IDS.treeView,
+    title: 'Visual / TreeView',
+    visual: true,
+    render: () => <TreeViewVisualTemplate />,
+  },
 ];

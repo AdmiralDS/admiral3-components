@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import { CHECK_BOX_DIMENSION_PARAMETERS } from './constants';
 import type { StyledCheckBoxProps } from './types';
@@ -63,7 +63,42 @@ export const StyledCheckBox = styled.label.attrs<
   }
 `;
 
-export const Control = styled.span<{ $error: boolean }>`
+export const checkedMark = css`
+  border-color: transparent;
+  background: ${selectedRest};
+
+  > svg {
+    display: block;
+  }
+`;
+
+export const hoverMark = css`
+  background: ${backgroundHover};
+`;
+
+export const checkedHoverMark = css`
+  background: ${selectedHover};
+`;
+
+export const pressMark = css`
+  background: ${backgroundPress};
+`;
+
+export const checkedPressMark = css`
+  background: ${selectedPress};
+`;
+
+export const disabledMark = css`
+  border-color: ${borderDisabled};
+  background: ${backgroundDisabled};
+`;
+
+export const checkedDisabledMark = css`
+  border-color: transparent;
+  background: ${selectedDisabled};
+`;
+
+export const CheckBoxMark = styled.span<{ $dimension: StyledCheckBoxProps['$dimension']; $error?: boolean }>`
   position: relative;
   box-sizing: border-box;
   flex: 0 0 auto;
@@ -78,62 +113,46 @@ export const Control = styled.span<{ $error: boolean }>`
     background-color ${hoverPressLeaveTransition},
     border-color ${hoverPressLeaveTransition};
   pointer-events: none;
-  width: ${CHECK_BOX_DIMENSION_PARAMETERS.m.controlSize}px;
-  height: ${CHECK_BOX_DIMENSION_PARAMETERS.m.controlSize}px;
-  margin-block: ${CHECK_BOX_DIMENSION_PARAMETERS.m.controlMarginBlock}px;
-
-  ${StyledCheckBox}[data-dimension='s'] & {
-    width: ${CHECK_BOX_DIMENSION_PARAMETERS.s.controlSize}px;
-    height: ${CHECK_BOX_DIMENSION_PARAMETERS.s.controlSize}px;
-    margin-block: ${CHECK_BOX_DIMENSION_PARAMETERS.s.controlMarginBlock}px;
-  }
-
-  ${StyledCheckBox}[data-dimension='xs'] & {
-    width: ${CHECK_BOX_DIMENSION_PARAMETERS.xs.controlSize}px;
-    height: ${CHECK_BOX_DIMENSION_PARAMETERS.xs.controlSize}px;
-    margin-block: ${CHECK_BOX_DIMENSION_PARAMETERS.xs.controlMarginBlock}px;
-  }
+  width: ${({ $dimension }) => CHECK_BOX_DIMENSION_PARAMETERS[$dimension].controlSize}px;
+  height: ${({ $dimension }) => CHECK_BOX_DIMENSION_PARAMETERS[$dimension].controlSize}px;
 
   > svg {
     display: none;
     flex: 0 0 auto;
     overflow: visible;
   }
+`;
+
+export const Control = styled(CheckBoxMark)`
+  margin-block: ${({ $dimension }) => CHECK_BOX_DIMENSION_PARAMETERS[$dimension].controlMarginBlock}px;
 
   ${SelectionControlNativeInput}:checked + &,
   ${SelectionControlNativeInput}:indeterminate + & {
-    border-color: transparent;
-    background: ${selectedRest};
-
-    > svg {
-      display: block;
-    }
+    ${checkedMark}
   }
 
   ${SelectionControlNativeInput}:not(:disabled):not([data-read-only]):hover + & {
-    background: ${backgroundHover};
+    ${hoverMark}
   }
 
   ${SelectionControlNativeInput}:not(:disabled):not([data-read-only]):is(:checked, :indeterminate):hover + & {
-    background: ${selectedHover};
+    ${checkedHoverMark}
   }
 
   ${SelectionControlNativeInput}:not(:disabled):not([data-read-only]):active + & {
-    background: ${backgroundPress};
+    ${pressMark}
   }
 
   ${SelectionControlNativeInput}:not(:disabled):not([data-read-only]):is(:checked, :indeterminate):active + & {
-    background: ${selectedPress};
+    ${checkedPressMark}
   }
 
   ${SelectionControlNativeInput}:is(:disabled, [data-read-only]) + & {
-    border-color: ${borderDisabled};
-    background: ${backgroundDisabled};
+    ${disabledMark}
   }
 
   ${SelectionControlNativeInput}:is(:disabled, [data-read-only]):is(:checked, :indeterminate) + & {
-    border-color: transparent;
-    background: ${selectedDisabled};
+    ${checkedDisabledMark}
   }
 
   ${SelectionControlNativeInput}:focus-visible + & {
