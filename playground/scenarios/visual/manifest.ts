@@ -34,4 +34,5 @@ export const VISUAL_SCENARIO_IDS = {
   textArea: 'visual/text-area',
   toggle: 'visual/toggle',
   tooltip: 'visual/tooltip',
+  treeView: 'visual/tree-view',
 } as const;

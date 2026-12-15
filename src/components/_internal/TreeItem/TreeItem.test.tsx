@@ -138,6 +138,7 @@ describe('TreeItem', () => {
     );
     expect(row).toHaveAttribute('aria-disabled', 'true');
     expect(row).toHaveAttribute('tabindex', '-1');
+    expect(fireEvent.pointerDown(within(row).getByText(rowProps.label))).toBe(false);
     expect(fireEvent.mouseDown(row)).toBe(false);
   });
 

@@ -34,6 +34,7 @@ import { textAreaScenarios } from './text-area';
 import { toggleScenarios } from './toggle';
 import { tooltipScenarios } from './tooltip';
 import { treeItemScenarios } from './tree-item';
+import { treeViewScenarios } from './tree-view';
 import { visualScenarios } from './visual';
 
 export type PlaygroundScenario = {
@@ -78,5 +79,6 @@ export const playgroundScenarios = [
   ...toggleScenarios,
   ...tooltipScenarios,
   ...treeItemScenarios,
+  ...treeViewScenarios,
   ...visualScenarios,
 ];

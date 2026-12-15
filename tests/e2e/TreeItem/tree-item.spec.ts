@@ -115,7 +115,8 @@ test('Select Tree allows disclosure when checking is unavailable and skips disab
   await expect(archive).toBeFocused();
   await page.keyboard.press('ArrowDown');
   await expect(archive).toBeFocused();
-  await archived.click({ force: true });
+  await archived.getByText('Архивные документы', { exact: true }).click();
+  await expect(archived).toHaveAttribute('aria-checked', 'false');
   await expect(archive).toBeFocused();
 });
 

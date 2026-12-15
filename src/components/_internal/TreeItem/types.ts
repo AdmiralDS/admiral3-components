@@ -39,4 +39,8 @@ interface TreeItemBaseProps {
 }
 
 export type TreeItemProps = TreeItemBaseProps &
-  ({ selection?: TreeItemSelection; checkbox?: never } | { selection?: never; checkbox: TreeItemCheckbox });
+  (
+    | { selection?: TreeItemSelection; checkbox?: never; focusOnly?: never }
+    | { selection?: never; checkbox: TreeItemCheckbox; focusOnly?: never }
+    | { selection?: never; checkbox?: never; focusOnly: true }
+  );

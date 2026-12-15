@@ -69,6 +69,35 @@ export const TreeItemIcon = styled.span`
   ${iconSlot}
 `;
 
+export const TreeItemChevronGlyph = styled.span`
+  position: relative;
+  inline-size: var(--tree-item-icon-size);
+  block-size: var(--tree-item-icon-size);
+  overflow: hidden;
+
+  /* Логический край выбирает видимую половину полосы при смене CSS direction. */
+  > span {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 200%;
+  }
+
+  > span > svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    inline-size: var(--tree-item-icon-size);
+    block-size: var(--tree-item-icon-size);
+
+    &:last-child {
+      right: 0;
+      left: auto;
+      transform: scaleX(-1);
+    }
+  }
+`;
+
 export const TreeItemChevron = styled.button.attrs({ type: 'button' })`
   ${iconSlot}
   position: relative;
@@ -95,10 +124,6 @@ export const TreeItemChevron = styled.button.attrs({ type: 'button' })`
 
   &:active {
     color: ${iconPress};
-  }
-
-  &:not([data-expanded]):dir(rtl) > svg {
-    transform: scaleX(-1);
   }
 `;
 
@@ -168,7 +193,7 @@ export const TreeItemRow = styled.div<{
     );
   }
 
-  &[data-action-enabled]:not([aria-selected='true'], [data-highlighted]):hover {
+  &:is([data-action-enabled], [data-focus-only]):not([aria-selected='true'], [data-highlighted]):hover {
     background: ${rowHover};
   }
 
@@ -194,6 +219,10 @@ export const TreeItemRow = styled.div<{
     &[aria-checked='true'] ${TreeItemMark}, &[aria-checked='mixed'] ${TreeItemMark} {
       ${checkedPressMark}
     }
+  }
+
+  &[data-focus-only]:active:not(:has(> ${TreeItemChevron}:hover)) {
+    background: ${rowPress};
   }
 
   &[data-action-enabled] {

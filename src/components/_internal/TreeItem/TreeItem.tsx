@@ -2,7 +2,15 @@ import { forwardRef, useId, useMemo, useRef, type CSSProperties, type KeyboardEv
 
 import { SystemSmallArrowDownOutline, SystemSmallArrowRightOutline } from '@admiral-ds/admiral3-icons';
 
-import { TreeItemChevron, TreeItemContent, TreeItemIcon, TreeItemLabel, TreeItemMark, TreeItemRow } from './style';
+import {
+  TreeItemChevron,
+  TreeItemChevronGlyph,
+  TreeItemContent,
+  TreeItemIcon,
+  TreeItemLabel,
+  TreeItemMark,
+  TreeItemRow,
+} from './style';
 import type { TreeItemProps } from './types';
 import { refSetter } from '../../../utils/refSetter';
 import { CheckBoxMarkIcon } from '../../CheckBox/CheckBoxMarkIcon';
@@ -25,6 +33,7 @@ export const TreeItem = forwardRef<HTMLDivElement, TreeItemProps>(
       selection,
       checkbox,
       expansion,
+      focusOnly,
     },
     ref,
   ) => {
@@ -35,14 +44,15 @@ export const TreeItem = forwardRef<HTMLDivElement, TreeItemProps>(
     const actionDisabled = disabledReason !== undefined;
     const onActivate = actionDisabled ? undefined : (selection?.onSelect ?? checkbox?.onCheck);
     const rowDisabled = actionDisabled && !expansion;
-    const Chevron = expansion?.expanded ? SystemSmallArrowDownOutline : SystemSmallArrowRightOutline;
 
     const toggleExpansion = () => {
       if (expansion) expansion.onExpandedChange(!expansion.expanded);
     };
 
     const handleClick = (event: MouseEvent<HTMLDivElement>) => {
-      if (!event.defaultPrevented && event.currentTarget.contains(event.target as Node)) onActivate?.(id);
+      if (event.defaultPrevented || !event.currentTarget.contains(event.target as Node)) return;
+      if (focusOnly) event.currentTarget.focus({ preventScroll: true });
+      onActivate?.(id);
     };
 
     const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -61,8 +71,13 @@ export const TreeItem = forwardRef<HTMLDivElement, TreeItemProps>(
 
     const handleChevronClick = (event: MouseEvent<HTMLButtonElement>) => {
       event.stopPropagation();
+      if (event.defaultPrevented) return;
       rowRef.current?.focus({ preventScroll: true });
       toggleExpansion();
+    };
+
+    const preserveFocusOnDisabledRow = (event: MouseEvent<HTMLDivElement>) => {
+      if (event.currentTarget.contains(event.target as Node)) event.preventDefault();
     };
 
     return (
@@ -81,24 +96,35 @@ export const TreeItem = forwardRef<HTMLDivElement, TreeItemProps>(
         aria-describedby={actionDisabled ? [descriptionId, describedBy].filter(Boolean).join(' ') : describedBy}
         tabIndex={rowDisabled ? -1 : tabIndex}
         data-action-enabled={onActivate ? '' : undefined}
+        data-focus-only={focusOnly ? '' : undefined}
         data-action-disabled={actionDisabled ? '' : undefined}
         data-highlighted={checkbox?.highlighted ? '' : undefined}
         $dimension={dimension}
         $variant={variant}
         style={{ '--tree-item-depth': level - 1 } as CSSProperties}
-        onMouseDown={rowDisabled ? (event) => event.preventDefault() : undefined}
-        onClick={onActivate ? handleClick : undefined}
-        onKeyDown={handleKeyDown}
+        onPointerDownCapture={rowDisabled ? preserveFocusOnDisabledRow : undefined}
+        onMouseDownCapture={rowDisabled ? preserveFocusOnDisabledRow : undefined}
+        onClick={onActivate || focusOnly ? handleClick : undefined}
+        onKeyDown={focusOnly ? undefined : handleKeyDown}
       >
         {expansion ? (
           <TreeItemChevron
-            aria-hidden="true"
-            data-expanded={expansion.expanded ? '' : undefined}
+            aria-label={expansion.expanded ? `Свернуть: ${label}` : `Раскрыть: ${label}`}
+            aria-expanded={expansion.expanded}
             tabIndex={-1}
             onMouseDown={(event) => event.preventDefault()}
             onClick={handleChevronClick}
           >
-            <Chevron />
+            {expansion.expanded ? (
+              <SystemSmallArrowDownOutline />
+            ) : (
+              <TreeItemChevronGlyph aria-hidden="true">
+                <span>
+                  <SystemSmallArrowRightOutline />
+                  <SystemSmallArrowRightOutline />
+                </span>
+              </TreeItemChevronGlyph>
+            )}
           </TreeItemChevron>
         ) : (
           <TreeItemIcon aria-hidden="true" />

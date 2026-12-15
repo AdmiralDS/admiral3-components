@@ -94,6 +94,49 @@ describe('useRovingFocus', () => {
     expect(result.current.updateItem).toBe(updateItem);
   });
 
+  it.each(['re-register', 'update'] as const)(
+    'preserves nested focus after %s while the item is available',
+    (change) => {
+      const containerRef = createRef<HTMLDivElement>();
+      const itemRef = createRef<HTMLDivElement>();
+      const entryRef = createRef<HTMLDivElement>();
+      const { result } = renderHook(() =>
+        useRovingFocus<HTMLDivElement>({
+          containerRef,
+          entryItemId: 'entry',
+          isItemAvailable: change === 'update' ? () => true : undefined,
+        }),
+      );
+      render(
+        <div ref={containerRef} onFocus={(event) => result.current.onFocus(event)}>
+          <div ref={entryRef} tabIndex={-1} />
+          <div ref={itemRef} tabIndex={-1}>
+            <input aria-label="Вложенное поле" />
+          </div>
+        </div>,
+      );
+      let unregister = () => {};
+      act(() => {
+        result.current.registerItem({ id: 'entry', ref: entryRef });
+        unregister = result.current.registerItem({ id: 'item', ref: itemRef });
+      });
+      const input = screen.getByRole('textbox', { name: 'Вложенное поле' });
+      act(() => input.focus());
+
+      act(() => {
+        if (change === 're-register') {
+          unregister();
+          result.current.registerItem({ id: 'item', ref: itemRef });
+        } else {
+          result.current.updateItem('item', { disabled: true });
+        }
+      });
+
+      expect(input).toHaveFocus();
+      expect(result.current.focusableItemId).toBe('item');
+    },
+  );
+
   it('ignores an obsolete cleanup before changing focus ownership', () => {
     const containerRef = createRef<HTMLDivElement>();
     const oldRef = createRef<HTMLButtonElement>();
@@ -191,6 +234,21 @@ describe('useRovingFocus', () => {
     fireEvent.keyDown(second, { key: 'ArrowRight' });
     expect(first).toHaveFocus();
     expect(screen.getByRole('button', { name: 'disabled' })).toHaveAttribute('tabindex', '-1');
+  });
+
+  it('batches availability checks when registering a large group', () => {
+    const isItemAvailable = vi.fn(() => true);
+    const count = 64;
+    render(
+      <TestGroup isItemAvailable={isItemAvailable}>
+        {Array.from({ length: count }, (_, id) => (
+          <TestItem key={id} id={id} />
+        ))}
+      </TestGroup>,
+    );
+
+    expect(screen.getByRole('button', { name: '0' })).toHaveAttribute('tabindex', '0');
+    expect(isItemAvailable.mock.calls.length).toBeLessThan(count * 8);
   });
 
   it('supports vertical navigation, Home and End', () => {
