@@ -305,7 +305,10 @@ test.describe('Stepper', () => {
       .toBeLessThan(1);
   });
 
-  test('discloses only overflowing text on hover or focus and updates after resize', async ({ page, browserName }) => {
+  test('discloses only overflowing text on hover or keyboard focus and updates after resize', async ({
+    page,
+    browserName,
+  }) => {
     await page.goto(getPlaygroundScenarioPath('stepper/truncation'));
     const root = page.getByTestId('truncated-stepper');
     const current = root.getByRole('button', { name: 'Контактная информация получателя' });
@@ -313,6 +316,7 @@ test.describe('Stepper', () => {
     await expect(page.getByRole('tooltip')).toContainText('Укажите телефон');
     await page.mouse.move(0, 0);
     await expect(page.getByRole('tooltip')).toHaveCount(0);
+    await page.keyboard.press('Tab');
     await current.focus();
     await expect(page.getByRole('tooltip')).toContainText('Контактная информация получателя');
     const resize = page.getByRole('button', { name: 'Изменить ширину' });
@@ -331,6 +335,7 @@ test.describe('Stepper', () => {
     await page.goto(getPlaygroundScenarioPath('stepper/description-only'));
     const root = page.getByTestId('description-stepper');
     const current = root.getByRole('button', { name: 'Текущий шаг. Вторая строка.', exact: true });
+    await page.keyboard.press('Tab');
     await current.focus();
     await expect(page.getByRole('tooltip')).toHaveText('Текущий шаг. Вторая строка.');
     await expect(current).toHaveAccessibleName('Текущий шаг. Вторая строка.');

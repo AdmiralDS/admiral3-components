@@ -33,6 +33,7 @@ test.describe('Tooltip playground', () => {
     const target = page.getByRole('button', { name: 'Наведи на меня' });
     const tooltip = page.getByRole('tooltip');
 
+    await page.keyboard.press('Tab');
     await target.focus();
     await expect(tooltip).toBeVisible();
 

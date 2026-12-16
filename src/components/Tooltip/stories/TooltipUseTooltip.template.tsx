@@ -10,9 +10,9 @@ export const TooltipUseTooltipTemplate = (props: TooltipProps) => {
   return (
     <StoryDemoContainer $direction="column" $gap="20px">
       <StoryDemoDescription>
-        Хук <code>useTooltip</code> упрощает настройку появления Tooltip: открывает его при наведении или фокусе,
-        закрывает при уходе указателя, потере фокуса или нажатии Escape и сохраняет открытым при переносе указателя с
-        целевого элемента на подсказку.
+        Хук <code>useTooltip</code> упрощает настройку появления Tooltip: открывает его при наведении или клавиатурном
+        фокусе, закрывает при уходе указателя, потере фокуса или нажатии Escape и сохраняет открытым при переносе
+        указателя с целевого элемента на подсказку.
       </StoryDemoDescription>
       <StoryDemoDescription>
         Вызов <code>useTooltip</code> возвращает <code>triggerProps</code>, <code>tooltipProps</code> и{' '}

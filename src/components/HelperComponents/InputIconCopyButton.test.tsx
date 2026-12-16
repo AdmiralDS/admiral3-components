@@ -46,6 +46,7 @@ describe('InputIconCopyButton', () => {
     expect(buttonRef.current).toBe(button);
     expect(button).toHaveAttribute('type', 'button');
     expect(button).toHaveAttribute('data-prevent-input-focus');
+    fireEvent.keyDown(button.ownerDocument, { key: 'Tab' });
     fireEvent.focus(button);
     expect(screen.getByRole('tooltip')).toHaveTextContent('Копировать текст');
     expect(button).toHaveAttribute('aria-describedby', `description ${screen.getByRole('tooltip').id}`);
@@ -83,6 +84,7 @@ describe('InputIconCopyButton', () => {
       </>,
     );
     const button = screen.getByRole('button');
+    fireEvent.keyDown(button.ownerDocument, { key: 'Tab' });
     fireEvent.focus(button);
     await act(async () => fireEvent.click(button));
     expect(screen.getByRole('tooltip')).toHaveTextContent('Не удалось скопировать текст');

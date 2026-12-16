@@ -101,8 +101,12 @@ describe('Chip', () => {
       clientWidth: { configurable: true, value: 100 },
     });
 
-    if (trigger === 'focus') fireEvent.focus(chip);
-    else fireEvent.mouseEnter(chip);
+    if (trigger === 'focus') {
+      fireEvent.keyDown(chip.ownerDocument, { key: 'Tab' });
+      fireEvent.focus(chip);
+    } else {
+      fireEvent.mouseEnter(chip);
+    }
 
     expect(screen.getByRole('tooltip')).toHaveTextContent('Длинное название');
     fireEvent.keyDown(chip, { key: 'Escape' });
@@ -153,6 +157,7 @@ describe('Chip', () => {
     rerender(renderChip(true));
     expect(screen.getByTestId('chip')).toBe(chip);
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    fireEvent.keyDown(chip.ownerDocument, { key: 'Tab' });
     fireEvent.focus(chip);
     expect(screen.getByRole('tooltip')).toHaveTextContent('Описание');
     fireEvent.blur(chip, { relatedTarget: document.body });

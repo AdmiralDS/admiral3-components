@@ -4,7 +4,7 @@ import { useHoverTrigger } from '../_internal/FloatingInteractions/useHoverTrigg
 /** Рекомендуемая задержка открытия Tooltip при наведении в миллисекундах. */
 export const TOOLTIP_DELAY = 1500;
 
-/** Управляет открытием Tooltip при наведении или получении фокуса. */
+/** Управляет открытием Tooltip при наведении или получении клавиатурного фокуса. */
 export const useTooltip = <T extends HTMLElement = HTMLElement>(
   options: UseTooltipOptions = {},
 ): UseTooltipResult<T> => {

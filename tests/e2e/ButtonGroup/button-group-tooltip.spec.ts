@@ -9,6 +9,7 @@ test('ButtonGroup moves focus and tooltips between icon buttons without extra wr
   const second = group.getByRole('button', { name: 'Поделиться', exact: true });
   const tooltip = page.getByRole('tooltip');
 
+  await page.keyboard.press('Tab');
   await first.focus();
   await expect(tooltip).toHaveText('Подтвердить документ');
   await page.keyboard.press('ArrowRight');

@@ -181,6 +181,7 @@ test.describe('RemovableChip presentation', () => {
     await expect(tooltip).toHaveCount(0);
     await chipWithoutOverflow.hover();
     await expect(tooltip).toHaveCount(0);
+    await page.keyboard.press('Tab');
     await chipWithDefaultTooltip.focus();
     await expect(tooltip).toHaveText('Очень длинное название выбранного фильтра, которое не помещается в чипс');
   });
