@@ -338,7 +338,7 @@ describe('Avatar', () => {
       });
     });
 
-    it('shows the full name on focus, preserves descriptions and closes on Escape', () => {
+    it('shows the full name on keyboard focus, preserves descriptions and closes on Escape', () => {
       const onFocus = vi.fn();
       render(
         <>
@@ -348,6 +348,7 @@ describe('Avatar', () => {
       );
       const target = screen.getByRole('button');
 
+      fireEvent.keyDown(target.ownerDocument, { key: 'Tab' });
       fireEvent.focus(target);
 
       const tooltip = screen.getByRole('tooltip');
@@ -366,6 +367,7 @@ describe('Avatar', () => {
       render(<Component {...defaultProps} />);
       const target = screen.getByRole('button', { name: defaultProps.userName });
 
+      fireEvent.keyDown(target.ownerDocument, { key: 'Tab' });
       fireEvent.focus(target);
 
       expect(screen.getByRole('tooltip')).toHaveTextContent(defaultProps.userName);
@@ -377,6 +379,7 @@ describe('Avatar', () => {
     it('closes the tooltip when focus leaves the avatar', () => {
       render(<Component {...defaultProps} />);
       const target = screen.getByRole('button');
+      fireEvent.keyDown(target.ownerDocument, { key: 'Tab' });
       fireEvent.focus(target);
 
       expect(screen.getByRole('tooltip')).toBeInTheDocument();
@@ -402,6 +405,7 @@ describe('Avatar', () => {
     it('disables the tooltip without replacing the target or forwarding showTooltip to the DOM', () => {
       const { rerender } = render(<Component {...defaultProps} />);
       const target = screen.getByRole('button');
+      fireEvent.keyDown(target.ownerDocument, { key: 'Tab' });
       fireEvent.focus(target);
       expect(screen.getByRole('tooltip')).toBeInTheDocument();
 
@@ -411,6 +415,7 @@ describe('Avatar', () => {
       expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
       expect(target).not.toHaveAttribute('aria-describedby');
       expect(target).not.toHaveAttribute('showTooltip');
+      fireEvent.keyDown(target.ownerDocument, { key: 'Tab' });
       fireEvent.focus(target);
       expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
     });

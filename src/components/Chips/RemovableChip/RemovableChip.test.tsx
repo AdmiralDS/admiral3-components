@@ -158,6 +158,7 @@ describe('RemovableChip', () => {
     });
 
     expect(chip).toHaveAttribute('tabindex', '0');
+    fireEvent.keyDown(chip.ownerDocument, { key: 'Tab' });
     fireEvent.focus(chip);
     expect(screen.getByRole('tooltip')).toHaveTextContent('Описание');
   });

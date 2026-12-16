@@ -1,6 +1,7 @@
 import type { AriaAttributes, RefCallback } from 'react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 
+import { useKeyboardModality } from './useKeyboardModality';
 import { isElementInside } from './utils';
 
 export interface UseHoverTriggerOptions {
@@ -22,9 +23,15 @@ export interface UseHoverTriggerResult<T extends HTMLElement = HTMLElement> {
 }
 
 /**
- * Предоставляет свойства для элемента-триггера и floating-элемента и управляет открытием при наведении
- * или получении фокуса. Поддерживает отложенное открытие и закрытие по Escape.
- * Элемент позиционирования может отличаться от триггера, но не входит в интерактивную область.
+ * Предоставляет свойства для элемента-триггера и floating-элемента.
+ *
+ * Открывает floating-элемент при наведении мыши или при получении
+ * триггером клавиатурного фокуса. Фокус после pointer-взаимодействия
+ * не открывает floating-элемент.
+ *
+ * Поддерживает отложенное открытие и закрытие по Escape.
+ * Элемент позиционирования может отличаться от триггера,
+ * но не входит в интерактивную область.
  */
 export const useHoverTrigger = <T extends HTMLElement = HTMLElement>({
   delay = 0,
@@ -43,6 +50,7 @@ export const useHoverTrigger = <T extends HTMLElement = HTMLElement>({
   const focusInsideRef = useRef(false);
   const interactionInProgressRef = useRef(false);
   const ownerDocument = triggerElement?.ownerDocument ?? floatingElement?.ownerDocument;
+  const isKeyboardModalityRef = useKeyboardModality(ownerDocument);
 
   const isInsideInteractiveArea = useCallback(
     (element: EventTarget | null) =>
@@ -149,9 +157,11 @@ export const useHoverTrigger = <T extends HTMLElement = HTMLElement>({
   );
 
   const handleTriggerFocus = useCallback(() => {
+    if (!isKeyboardModalityRef.current) return;
+
     focusInsideRef.current = true;
     show();
-  }, [show]);
+  }, [isKeyboardModalityRef, show]);
 
   const handleFloatingMouseEnter = useCallback(() => {
     pointerInsideRef.current = true;
@@ -159,9 +169,11 @@ export const useHoverTrigger = <T extends HTMLElement = HTMLElement>({
   }, [cancelOpening]);
 
   const handleFloatingFocusIn = useCallback(() => {
+    if (!isKeyboardModalityRef.current) return;
+
     focusInsideRef.current = true;
     cancelOpening();
-  }, [cancelOpening]);
+  }, [cancelOpening, isKeyboardModalityRef]);
 
   useEffect(() => {
     if (!triggerElement) return;

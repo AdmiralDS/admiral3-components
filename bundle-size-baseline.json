@@ -4,7 +4,7 @@
       "rawBytes": 8277
     },
     "avatar": {
-      "rawBytes": 19194
+      "rawBytes": 19566
     },
     "badge": {
       "rawBytes": 3394
@@ -22,7 +22,7 @@
       "rawBytes": 12111
     },
     "chips": {
-      "rawBytes": 33003
+      "rawBytes": 33374
     },
     "divider": {
       "rawBytes": 1543
@@ -40,10 +40,10 @@
       "rawBytes": 14817
     },
     "inline-edit": {
-      "rawBytes": 59187
+      "rawBytes": 59699
     },
     "inline-edit-area": {
-      "rawBytes": 63166
+      "rawBytes": 64049
     },
     "input": {
       "rawBytes": 24085
@@ -61,7 +61,7 @@
       "rawBytes": 4030
     },
     "pills": {
-      "rawBytes": 23821
+      "rawBytes": 24193
     },
     "progress-header": {
       "rawBytes": 2489
@@ -88,16 +88,16 @@
       "rawBytes": 6589
     },
     "stepper": {
-      "rawBytes": 35099
+      "rawBytes": 35471
     },
     "stepper-progress": {
       "rawBytes": 5959
     },
     "tag": {
-      "rawBytes": 21690
+      "rawBytes": 22062
     },
     "text-area": {
-      "rawBytes": 28009
+      "rawBytes": 28381
     },
     "toggle": {
       "rawBytes": 7700

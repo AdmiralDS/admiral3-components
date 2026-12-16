@@ -31,6 +31,7 @@ test.describe('Hint playground', () => {
     const target = page.getByRole('button', { name: 'Наведи курсор или установи фокус' });
     const hint = page.getByRole('tooltip');
 
+    await page.keyboard.press('Tab');
     await target.focus();
     await expect(hint).toBeVisible();
     await page.locator('#playground-theme').focus();
@@ -105,6 +106,7 @@ test.describe('Hint playground', () => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto(getPlaygroundScenarioPath(defaultScenarioId));
 
+    await page.keyboard.press('Tab');
     await page.getByRole('button', { name: 'Наведи курсор или установи фокус' }).focus();
 
     const hint = page.getByRole('tooltip');
@@ -124,6 +126,7 @@ test.describe('Hint playground', () => {
 
     for (const theme of ['light', 'dark', 'lightNeutral', 'darkNeutral']) {
       await page.getByLabel('Theme', { exact: true }).selectOption(theme);
+      await page.keyboard.press('Tab');
       await page.getByRole('button', { name: 'Наведи курсор или установи фокус' }).focus();
       await expect(hint).toBeVisible();
 

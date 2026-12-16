@@ -12,9 +12,10 @@ export const TooltipDelayTemplate = (props: TooltipProps) => {
   return (
     <StoryDemoContainer $direction="column" $gap="20px">
       <StoryDemoDescription>
-        Параметр <code>delay</code> задаёт задержку перед появлением Tooltip при наведении. При получении фокуса Tooltip
-        открывается без задержки. Если убрать указатель с целевого элемента до окончания задержки, Tooltip не появится.
-        В качестве значения задержки рекомендуется использовать константу <code>TOOLTIP_DELAY</code>.
+        Параметр <code>delay</code> задаёт задержку перед появлением Tooltip при наведении. При получении клавиатурного
+        фокуса Tooltip открывается без задержки. Если убрать указатель с целевого элемента до окончания задержки,
+        Tooltip не появится. В качестве значения задержки рекомендуется использовать константу{' '}
+        <code>TOOLTIP_DELAY</code>.
       </StoryDemoDescription>
       <Button {...triggerProps} dimension="m" square aria-label="Удалить">
         <SystemDeleteOutline aria-hidden />

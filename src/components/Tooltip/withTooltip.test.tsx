@@ -82,7 +82,9 @@ describe('withTooltip', () => {
       </TargetWithTooltip>,
     );
 
-    fireEvent.focus(screen.getByRole('button'));
+    const target = screen.getByRole('button');
+    fireEvent.keyDown(target.ownerDocument, { key: 'Tab' });
+    fireEvent.focus(target);
 
     expect(screen.getByRole('tooltip')).toBeInTheDocument();
     expect(vi.getTimerCount()).toBe(0);

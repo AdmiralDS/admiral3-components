@@ -167,6 +167,7 @@ describe('Pill', () => {
     const label = pill.querySelector('[data-pill-label]');
     Object.defineProperty(label, 'scrollWidth', { configurable: true, value: 200 });
 
+    fireEvent.keyDown(pill.ownerDocument, { key: 'Tab' });
     fireEvent.focus(pill);
     expect(screen.getByRole('tooltip')).toHaveTextContent('0');
     fireEvent.blur(pill, { relatedTarget: document.body });

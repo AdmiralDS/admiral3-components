@@ -84,10 +84,31 @@ describe('useHoverTrigger', () => {
     expect(result.current.triggerProps['aria-describedby']).toBeUndefined();
   });
 
-  it.each(['mouseenter', 'focus'] as const)('shows on target %s', (eventName) => {
+  it('shows on target mouseenter', () => {
     const { result } = setup();
-    act(() => target.dispatchEvent(new Event(eventName)));
+    fireEvent.mouseEnter(target);
     expect(result.current.isVisible).toBe(true);
+  });
+
+  it('shows on target focus after keyboard interaction', () => {
+    const { result } = setup();
+    fireEvent.keyDown(target.ownerDocument, { key: 'Tab' });
+    fireEvent.focus(target);
+    expect(result.current.isVisible).toBe(true);
+  });
+
+  it('does not show on target focus without keyboard interaction', () => {
+    const { result } = setup();
+    fireEvent.focus(target);
+    expect(result.current.isVisible).toBe(false);
+  });
+
+  it('does not show on target focus after pointer interaction', () => {
+    const { result } = setup();
+    fireEvent.keyDown(target.ownerDocument, { key: 'Tab' });
+    fireEvent.pointerDown(target, { pointerType: 'mouse' });
+    fireEvent.focus(target);
+    expect(result.current.isVisible).toBe(false);
   });
 
   it('waits for the design-system delay and restarts it when hover is requested again', () => {
@@ -106,6 +127,7 @@ describe('useHoverTrigger', () => {
   it('shows immediately on focus even when hover delay is enabled', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const { result } = setup(1500);
+    fireEvent.keyDown(target.ownerDocument, { key: 'Tab' });
     fireEvent.focus(target);
     expect(result.current.isVisible).toBe(true);
     expect(vi.getTimerCount()).toBe(0);
@@ -144,6 +166,7 @@ describe('useHoverTrigger', () => {
     fireEvent.mouseEnter(target);
     fireEvent.mouseLeave(target, { relatedTarget: outside });
     expect(result.current.isVisible).toBe(false);
+    fireEvent.keyDown(target.ownerDocument, { key: 'Tab' });
     fireEvent.focus(target);
     fireEvent.blur(target, { relatedTarget: outside });
     expect(result.current.isVisible).toBe(false);
@@ -164,6 +187,7 @@ describe('useHoverTrigger', () => {
     expect(() => dispatchWithWindowRelatedTarget(target, 'mouseleave')).not.toThrow();
     expect(result.current.isVisible).toBe(false);
 
+    fireEvent.keyDown(target.ownerDocument, { key: 'Tab' });
     fireEvent.focus(target);
     expect(() => dispatchWithWindowRelatedTarget(target, 'blur')).not.toThrow();
     expect(result.current.isVisible).toBe(false);
@@ -186,6 +210,7 @@ describe('useHoverTrigger', () => {
     const outside = document.createElement('div');
     document.body.append(outside);
     const { result } = setup();
+    fireEvent.keyDown(target.ownerDocument, { key: 'Tab' });
     fireEvent.focus(target);
     fireEvent.mouseEnter(target);
     fireEvent.mouseLeave(target, { relatedTarget: outside });
@@ -257,6 +282,7 @@ describe('useHoverTrigger', () => {
   it('hides on Escape when the target stops event propagation', () => {
     const { result } = setup();
     target.addEventListener('keydown', (event) => event.stopPropagation());
+    fireEvent.keyDown(target.ownerDocument, { key: 'Tab' });
     fireEvent.focus(target);
 
     fireEvent.keyDown(target, { key: 'Escape' });
@@ -284,6 +310,7 @@ describe('useHoverTrigger', () => {
     ownerDocument.body.append(target, tooltip);
     const { result } = setup();
 
+    fireEvent.keyDown(target.ownerDocument, { key: 'Tab' });
     fireEvent.focus(target);
     expect(result.current.isVisible).toBe(true);
     fireEvent.keyDown(target, { key: 'Escape' });

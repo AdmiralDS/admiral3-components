@@ -191,6 +191,7 @@ describe('TagDot', () => {
     setTextWidth(250);
     const tag = screen.getByRole('button');
 
+    fireEvent.keyDown(tag.ownerDocument, { key: 'Tab' });
     fireEvent.focus(tag);
 
     expect(screen.getByRole('tooltip')).toHaveTextContent(label);

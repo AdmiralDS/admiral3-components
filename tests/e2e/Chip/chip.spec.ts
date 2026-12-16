@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { getPlaygroundScenarioPath } from '../utils';
 
-test('shows a Tooltip for truncated Chip content on hover and focus', async ({ page }) => {
+test('shows a Tooltip for truncated Chip content on hover and keyboard focus', async ({ page }) => {
   await page.goto(getPlaygroundScenarioPath('chip/tooltip'));
   const chips = page.getByTestId('chip');
   await expect(chips).toHaveCount(4);
@@ -18,6 +18,7 @@ test('shows a Tooltip for truncated Chip content on hover and focus', async ({ p
   await shortChip.hover();
   await expect(tooltip).toHaveCount(0);
 
+  await page.keyboard.press('Tab');
   await defaultChip.focus();
   await expect(tooltip).toHaveText('Длинное название категории, которое не помещается в чипс');
   await page.keyboard.press('Escape');
