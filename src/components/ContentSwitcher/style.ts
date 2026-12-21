@@ -4,7 +4,11 @@ import { durationShort3, easingLinear, hoverPressLeaveTransition } from '#src/th
 import { cssToken } from '#src/theme/cssToken';
 
 import { CONTENT_SWITCHER_DIMENSION_PARAMETERS, SIMPLE_SELECTED_TYPOGRAPHY } from './constants';
-import type { StyledContentSwitcherItemProps, StyledContentSwitcherProps } from './types';
+import type {
+  StyledContentSwitcherAnimateProps,
+  StyledContentSwitcherContainerProps,
+  StyledContentSwitcherItemProps,
+} from './types';
 
 const baseRest = cssToken('--admiral-color-neutral-base-1-rest', (theme) => theme.color.neutral.base._1.rest);
 const opacityRest = cssToken(
@@ -59,21 +63,13 @@ const indicatorBackground = {
   simple: invisibleRest,
 };
 
-export const StyledContentSwitcher = styled.div<StyledContentSwitcherProps>`
+const contentSwitcherContainer = css<StyledContentSwitcherContainerProps>`
   box-sizing: border-box;
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: stretch;
-  gap: ${({ $appearance, $dimension }) =>
-    $appearance === 'simple' ? CONTENT_SWITCHER_DIMENSION_PARAMETERS[$dimension].simpleGap : 4}px;
-  min-height: ${({ $appearance, $dimension }) => {
-    const { minHeight, iconSize } = CONTENT_SWITCHER_DIMENSION_PARAMETERS[$dimension];
-    return $appearance === 'simple' ? iconSize : minHeight;
-  }}px;
-  padding: ${({ $trackPadding }) => $trackPadding}px;
   ${contentSwitcherRadius}
-  background-color: ${(props) => (props.$appearance === 'flat' ? opacityRest : invisibleRest)(props)};
 
   ${({ $adaptive }) =>
     $adaptive &&
@@ -86,6 +82,22 @@ export const StyledContentSwitcher = styled.div<StyledContentSwitcherProps>`
         min-inline-size: max-content;
       }
     `}
+`;
+
+export const StyledContentSwitcherSimple = styled.div<StyledContentSwitcherContainerProps>`
+  ${contentSwitcherContainer}
+  gap: ${({ $dimension }) => CONTENT_SWITCHER_DIMENSION_PARAMETERS[$dimension].simpleGap}px;
+  min-height: ${({ $dimension }) => CONTENT_SWITCHER_DIMENSION_PARAMETERS[$dimension].iconSize}px;
+  padding: 0;
+  background-color: ${invisibleRest};
+`;
+
+export const StyledContentSwitcherAnimate = styled.div<StyledContentSwitcherAnimateProps>`
+  ${contentSwitcherContainer}
+  gap: 4px;
+  min-height: ${({ $dimension }) => CONTENT_SWITCHER_DIMENSION_PARAMETERS[$dimension].minHeight}px;
+  padding: ${({ $trackPadding }) => $trackPadding}px;
+  background-color: ${(props) => (props.$appearance === 'flat' ? opacityRest : invisibleRest)(props)};
 
   &[data-outlined] {
     box-shadow: inset 0 0 0 1px ${strokeRest};

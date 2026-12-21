@@ -40,13 +40,35 @@ export interface ContentSwitcherIndicator extends ContentSwitcherIndicatorBounds
   animate: boolean;
 }
 
+export interface ContentSwitcherContainerProps<
+  Appearance extends ContentSwitcherAppearance,
+> extends HTMLAttributes<HTMLDivElement> {
+  appearance: Appearance;
+  adaptive: boolean;
+  dimension: ContentSwitcherDimension;
+}
+
+export interface ContentSwitcherAnimateProps extends ContentSwitcherContainerProps<
+  Exclude<ContentSwitcherAppearance, 'simple'>
+> {
+  outlined?: boolean;
+  selectedValue?: string;
+}
+
+export interface ContentSwitcherSimpleProps extends ContentSwitcherContainerProps<'simple'> {
+  dimension: Exclude<ContentSwitcherDimension, 'l'>;
+}
+
 export interface StyledContentSwitcherItemProps {
   $appearance: ContentSwitcherAppearance;
   $dimension: ContentSwitcherDimension;
 }
 
-export interface StyledContentSwitcherProps extends StyledContentSwitcherItemProps {
+export interface StyledContentSwitcherContainerProps extends StyledContentSwitcherItemProps {
   $adaptive: boolean;
+}
+
+export interface StyledContentSwitcherAnimateProps extends StyledContentSwitcherContainerProps {
   $indicator?: ContentSwitcherIndicator;
   $trackPadding: number;
 }
