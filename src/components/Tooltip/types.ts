@@ -20,6 +20,8 @@ export interface TooltipProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
   /** Элемент, относительно которого позиционируется Tooltip. */
   targetElement: Element | null;
+  /** DOM-контейнер портала. Имеет приоритет над контейнером из PortalProvider. */
+  container?: HTMLElement | null;
   /** Предпочтительное направление открытия Tooltip. */
   tooltipPosition?: TooltipPosition;
   /** Пользовательские стили Tooltip. */
@@ -65,6 +67,8 @@ export interface WithTooltipProps {
    * относительно обёрнутого компонента. Не участвует в управлении видимостью Tooltip.
    */
   tooltipTargetElement?: Element | null;
+  /** DOM-контейнер портала Tooltip. Имеет приоритет над контейнером из PortalProvider. */
+  tooltipContainer?: HTMLElement | null;
   /** Предпочтительное направление открытия Tooltip. */
   tooltipPosition?: TooltipPosition;
   /** Размер Tooltip. */

@@ -52,6 +52,7 @@ const meta = {
       options: TOOLTIP_POSITIONS,
     },
     targetElement: { control: false },
+    container: { control: false },
     children: { control: false },
   },
 } satisfies Meta<typeof Tooltip>;

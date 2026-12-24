@@ -12,7 +12,17 @@ import { getHintTooltipDirection, useFloating } from '../_internal/FloatingPorta
 /** Подсказка, которая позиционируется относительно targetElement. Управление видимостью вынесено в useHint. */
 export const Hint = forwardRef<HTMLDivElement, HintProps>(
   (
-    { children, targetElement, hintPosition, hintStyles, showCloseIcon = false, onClose, closeButtonProps, ...props },
+    {
+      children,
+      targetElement,
+      container,
+      hintPosition,
+      hintStyles,
+      showCloseIcon = false,
+      onClose,
+      closeButtonProps,
+      ...props
+    },
     ref,
   ) => {
     const [floatingPortal, setFloatingPortal] = useState<HTMLDivElement | null>(null);
@@ -46,7 +56,12 @@ export const Hint = forwardRef<HTMLDivElement, HintProps>(
     });
 
     return emptyContent || !targetElement ? null : (
-      <StyledPortal targetElement={targetElement} ref={setFloatingPortal} $flexDirection={layout.flexDirection}>
+      <StyledPortal
+        targetElement={targetElement}
+        container={container}
+        ref={setFloatingPortal}
+        $flexDirection={layout.flexDirection}
+      >
         <FakeTarget />
         <HintWrapper
           ref={mergedRef}

@@ -1,7 +1,21 @@
-import { act, cleanup, fireEvent, renderHook } from '@testing-library/react';
+import type { PropsWithChildren } from 'react';
+
+import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react';
+import { createPortal } from 'react-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 
+import type { UseClickTriggerResult } from './useClickTrigger';
 import { useClickTrigger } from './useClickTrigger';
+
+type TestFloatingProps = PropsWithChildren<
+  Pick<UseClickTriggerResult['floatingProps'], 'ref' | 'onPointerDownCapture'>
+>;
+
+const TestFloating = ({ children, ref, onPointerDownCapture }: TestFloatingProps) => (
+  <div ref={ref} onPointerDownCapture={onPointerDownCapture}>
+    {children}
+  </div>
+);
 
 describe('useClickTrigger', () => {
   afterEach(cleanup);
@@ -111,8 +125,42 @@ describe('useClickTrigger', () => {
     expect(target).toHaveFocus();
 
     fireEvent.click(target);
+    fireEvent.pointerDown(outside);
     fireEvent.click(outside);
     expect(result.current.isVisible).toBe(false);
+  });
+
+  it('stays open when an interaction occurs in a nested React portal', () => {
+    const NestedFloating = () => {
+      const { isVisible, triggerProps, floatingProps } = useClickTrigger<HTMLButtonElement>();
+
+      return (
+        <>
+          <button {...triggerProps}>Trigger</button>
+          {isVisible && (
+            <TestFloating {...floatingProps}>
+              {createPortal(<button data-testid="nested-portal">Nested portal</button>, document.body)}
+            </TestFloating>
+          )}
+          <button data-testid="outside">Outside</button>
+        </>
+      );
+    };
+    render(<NestedFloating />);
+    const trigger = screen.getByRole('button', { name: 'Trigger' });
+
+    fireEvent.pointerDown(trigger);
+    fireEvent.click(trigger);
+    const nestedPortal = screen.getByTestId('nested-portal');
+    fireEvent.pointerDown(nestedPortal);
+    fireEvent.click(nestedPortal);
+
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+
+    const outside = screen.getByTestId('outside');
+    fireEvent.pointerDown(outside);
+    fireEvent.click(outside);
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('allows an element inside the floating element to consume Escape', () => {
@@ -293,6 +341,7 @@ describe('useClickTrigger', () => {
     act(() => result.current.triggerProps.ref(target));
     expect(result.current.floatingProps.targetElement).toBe(positionTarget);
     fireEvent.click(target);
+    fireEvent.pointerDown(positionTarget);
     fireEvent.click(positionTarget);
     expect(result.current.isVisible).toBe(false);
   });
