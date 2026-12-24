@@ -1,7 +1,7 @@
 import { createRef } from 'react';
 
 import { buildTheme } from '@admiral-ds/admiral3-tokens';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ThemeProvider } from 'styled-components';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -312,7 +312,7 @@ describe('CheckBoxGroup', () => {
     expect(onGroupChange).toHaveBeenCalledWith(['news']);
   });
 
-  it('restores the initial uncontrolled value when the form is reset', () => {
+  it('restores the initial uncontrolled value when the form is reset and honors a cancelled reset', async () => {
     render(
       <form aria-label="Form">
         <CheckBoxGroup defaultValue={['news']}>
@@ -327,9 +327,14 @@ describe('CheckBoxGroup', () => {
     expect(screen.getByRole('checkbox', { name: 'Offers' })).toBeChecked();
     expect(screen.getByRole('checkbox', { name: 'News' })).not.toBeChecked();
 
-    fireEvent.reset(screen.getByRole('form', { name: 'Form' }));
+    const form = screen.getByRole('form', { name: 'Form' }) as HTMLFormElement;
+    form.addEventListener('reset', (event) => event.preventDefault(), { once: true });
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(screen.getByRole('checkbox', { name: 'Offers' })).toBeChecked();
 
-    expect(screen.getByRole('checkbox', { name: 'News' })).toBeChecked();
+    form.reset();
+    await waitFor(() => expect(screen.getByRole('checkbox', { name: 'News' })).toBeChecked());
     expect(screen.getByRole('checkbox', { name: 'Offers' })).not.toBeChecked();
   });
 
