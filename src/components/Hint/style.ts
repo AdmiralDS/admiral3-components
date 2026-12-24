@@ -70,7 +70,7 @@ export const HintContent = styled.div<StyledHintContentProps>`
   /* Внутренние 4px защищают focus-ring контента от обрезания scroll-областью;
      scrollbar при этом начинается на 4px выше визуального содержимого. */
   padding: ${({ $showCloseIcon }) => ($showCloseIcon ? HINT_CONTENT_PADDING_WITH_CLOSE : HINT_CONTENT_PADDING)};
-  // TODO: возможно, нативный браузерный скроллбар следует заменить на библиотечный Scrollbar.
+  // TODO: Нативный браузерный скроллбар следует заменить на библиотечный Scrollbar.
   overflow: auto;
 `;
 
