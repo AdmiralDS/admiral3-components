@@ -19,7 +19,7 @@
       "rawBytes": 6735
     },
     "check-box": {
-      "rawBytes": 12111
+      "rawBytes": 12334
     },
     "chips": {
       "rawBytes": 33003
@@ -34,7 +34,7 @@
       "rawBytes": 1719
     },
     "file-uploader": {
-      "rawBytes": 26234
+      "rawBytes": 35711
     },
     "form-item": {
       "rawBytes": 4829
@@ -46,19 +46,19 @@
       "rawBytes": 14892
     },
     "inline-edit": {
-      "rawBytes": 59187
+      "rawBytes": 59852
     },
     "inline-edit-area": {
-      "rawBytes": 63166
+      "rawBytes": 63828
     },
     "input": {
-      "rawBytes": 24085
+      "rawBytes": 24244
     },
     "input-slider": {
-      "rawBytes": 43664
+      "rawBytes": 43461
     },
     "input-slider-range": {
-      "rawBytes": 48134
+      "rawBytes": 47914
     },
     "link": {
       "rawBytes": 2676
@@ -79,16 +79,16 @@
       "rawBytes": 2252
     },
     "radio-button": {
-      "rawBytes": 9120
+      "rawBytes": 9366
     },
     "skeleton": {
       "rawBytes": 1298
     },
     "slider": {
-      "rawBytes": 28178
+      "rawBytes": 28361
     },
     "slider-range": {
-      "rawBytes": 28785
+      "rawBytes": 28924
     },
     "spinner": {
       "rawBytes": 6589
@@ -103,7 +103,7 @@
       "rawBytes": 21690
     },
     "text-area": {
-      "rawBytes": 28085
+      "rawBytes": 28164
     },
     "toggle": {
       "rawBytes": 7700
