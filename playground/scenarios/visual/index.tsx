@@ -8,6 +8,7 @@ import { ButtonVisualTemplate } from './ButtonVisual.template';
 import { CheckBoxVisualTemplate } from './CheckBoxVisual.template';
 import { ChipVisualTemplate } from './ChipVisual.template';
 import { DividerVisualTemplate } from './DividerVisual.template';
+import { DropdownVisualTemplate } from './DropdownVisual.template';
 import { FieldSetVisualTemplate } from './FieldSetVisual.template';
 import { FilterChipsVisualTemplate } from './FilterChipsVisual.template';
 import { FormItemVisualTemplate } from './FormItemVisual.template';
@@ -68,6 +69,12 @@ export const visualScenarios: PlaygroundScenario[] = [
   },
   { id: VISUAL_SCENARIO_IDS.chip, title: 'Visual / Chip', visual: true, render: () => <ChipVisualTemplate /> },
   { id: VISUAL_SCENARIO_IDS.divider, title: 'Visual / Divider', visual: true, render: () => <DividerVisualTemplate /> },
+  {
+    id: VISUAL_SCENARIO_IDS.dropdown,
+    title: 'Visual / Dropdown',
+    visual: true,
+    render: () => <DropdownVisualTemplate />,
+  },
   {
     id: VISUAL_SCENARIO_IDS.fieldSet,
     title: 'Visual / FieldSet',
