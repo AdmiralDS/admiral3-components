@@ -6,7 +6,7 @@ import type { ExecutionContext } from 'styled-components';
 import { ThemeProvider } from 'styled-components';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { getToken, solidColors } from './appearanceMixin/colors';
+import { flatColors, getToken, ghostColors, outlineColors, solidColors } from './appearanceMixin/colors';
 import { Button } from './Button';
 import {
   BUTTON_APPEARANCES,
@@ -16,7 +16,7 @@ import {
   BUTTON_TYPOGRAPHY,
   SQUARE_BUTTON_PADDING,
 } from './constants';
-import type { ButtonDimension } from './types';
+import type { ButtonDimension, ButtonProps } from './types';
 import { spinnerColors } from '../Spinner/style';
 
 const getButtonDimensionStyles = (dimension: ButtonDimension) => ({
@@ -38,6 +38,47 @@ const getButtonTypographyStyles = (dimension: ButtonDimension) => ({
 const resolveToken = (token: (context: ExecutionContext) => string, theme = themes.light) => {
   return token({ theme } as ExecutionContext);
 };
+
+const TestIcon = () => (
+  <svg data-testid="icon" aria-hidden="true">
+    <path fill="currentColor" />
+  </svg>
+);
+
+const iconColorCases = [
+  {
+    appearance: 'flat',
+    colorMode: 'neutral',
+    buttonProps: { appearance: 'flat', colorMode: 'neutral' } satisfies ButtonProps,
+    colors: flatColors.neutral,
+  },
+  {
+    appearance: 'outline',
+    colorMode: 'neutral',
+    buttonProps: { appearance: 'outline', colorMode: 'neutral' } satisfies ButtonProps,
+    colors: outlineColors.neutral,
+  },
+  {
+    appearance: 'ghost',
+    colorMode: 'neutral',
+    buttonProps: { appearance: 'ghost', colorMode: 'neutral' } satisfies ButtonProps,
+    colors: ghostColors.neutral,
+  },
+  {
+    appearance: 'flat',
+    colorMode: 'staticWhite',
+    buttonProps: { appearance: 'flat', colorMode: 'staticWhite' } satisfies ButtonProps,
+    colors: flatColors.staticWhite,
+  },
+  {
+    appearance: 'outline',
+    colorMode: 'staticWhite',
+    buttonProps: { appearance: 'outline', colorMode: 'staticWhite' } satisfies ButtonProps,
+    colors: outlineColors.staticWhite,
+  },
+] as const;
+
+const disabledIconColorCases = [iconColorCases[0], iconColorCases[2], iconColorCases[4]];
 
 describe('Button', () => {
   afterEach(() => {
@@ -185,6 +226,7 @@ describe('Button', () => {
           textColor: 'var(--custom-button-text)',
         }}
       >
+        <TestIcon />
         Button
       </Button>,
     );
@@ -194,7 +236,38 @@ describe('Button', () => {
       backgroundColor: 'var(--custom-button-background)',
       color: 'var(--custom-button-text)',
     });
+    expect(screen.getByTestId('icon')).toHaveStyle({ color: 'var(--custom-button-text)' });
   });
+
+  it.each(iconColorCases)(
+    'uses a separate standard icon color for $appearance/$colorMode button',
+    ({ buttonProps, colors }) => {
+      render(
+        <Button {...buttonProps} data-testid="button">
+          <TestIcon />
+          Button
+        </Button>,
+      );
+
+      expect(screen.getByTestId('button')).toHaveStyle({ color: resolveToken(colors.color) });
+      expect(screen.getByTestId('icon')).toHaveStyle({ color: resolveToken(colors.iconColor) });
+      expect(resolveToken(colors.iconColor)).not.toBe(resolveToken(colors.color));
+    },
+  );
+
+  it.each(disabledIconColorCases)(
+    'uses the disabled text color for $appearance/$colorMode icon',
+    ({ buttonProps, colors }) => {
+      render(
+        <Button {...buttonProps} disabled>
+          <TestIcon />
+          Button
+        </Button>,
+      );
+
+      expect(screen.getByTestId('icon')).toHaveStyle({ color: resolveToken(colors.colorDisabled) });
+    },
+  );
 
   it.each(BUTTON_DIMENSIONS)('applies %s square button dimensions', (dimension) => {
     render(

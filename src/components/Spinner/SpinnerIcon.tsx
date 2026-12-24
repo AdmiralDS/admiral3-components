@@ -21,6 +21,7 @@ export const SpinnerIcon = forwardRef<SVGSVGElement, SpinnerIconProps>(
         $appearance={presetAppearance}
         $colorConfig={colorConfig}
         {...props}
+        data-spinner-icon=""
         aria-hidden
       />
     );

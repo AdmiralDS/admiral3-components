@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { HINT_MOBILE_BREAKPOINT, HINT_OFFSET } from './constants';
+import { HINT_OFFSET } from './constants';
 import { getMobileHintDirection, stretchToViewportWidth } from './utils';
+import { MOBILE_BREAKPOINT } from '../../utils/breakpoints';
 
 describe('Hint utils', () => {
   afterEach(() => vi.restoreAllMocks());
@@ -9,7 +10,7 @@ describe('Hint utils', () => {
   it('does not override direction outside a mobile viewport', () => {
     const target = document.createElement('button');
     const hint = document.createElement('div');
-    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(HINT_MOBILE_BREAKPOINT);
+    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(MOBILE_BREAKPOINT);
 
     expect(getMobileHintDirection(target, new DOMRect(0, 0, 100, 40), hint)).toBeNull();
   });
@@ -28,7 +29,7 @@ describe('Hint utils', () => {
   ] as const)('chooses %s according to available mobile viewport space', (direction, targetBottom) => {
     const target = document.createElement('button');
     const hint = document.createElement('div');
-    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(HINT_MOBILE_BREAKPOINT - 1);
+    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(MOBILE_BREAKPOINT - 1);
     vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(800);
     vi.spyOn(hint, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 300, 200));
 
@@ -39,7 +40,7 @@ describe('Hint utils', () => {
     const target = document.createElement('button');
     const hint = document.createElement('div');
     const hintHeight = 200;
-    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(HINT_MOBILE_BREAKPOINT - 1);
+    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(MOBILE_BREAKPOINT - 1);
     vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(800);
     vi.spyOn(hint, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 300, hintHeight));
 

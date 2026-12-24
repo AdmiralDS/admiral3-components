@@ -1,4 +1,5 @@
-import { HINT_MOBILE_BREAKPOINT, HINT_OFFSET } from './constants';
+import { HINT_OFFSET } from './constants';
+import { MOBILE_BREAKPOINT } from '../../utils/breakpoints';
 import type { HintTooltipInternalPosition } from '../_internal/FloatingPortal';
 
 /** На мобильном экране Hint располагается только сверху или снизу относительно anchor-элемента. */
@@ -8,7 +9,7 @@ export const getMobileHintDirection = (
   hintElement: Element,
 ): HintTooltipInternalPosition | null => {
   const targetWindow = anchorElement.ownerDocument.defaultView;
-  if (!targetWindow || targetWindow.innerWidth >= HINT_MOBILE_BREAKPOINT) return null;
+  if (!targetWindow || targetWindow.innerWidth >= MOBILE_BREAKPOINT) return null;
 
   const hintRect = hintElement.getBoundingClientRect();
   return targetWindow.innerHeight - anchorRect.bottom > hintRect.height + HINT_OFFSET

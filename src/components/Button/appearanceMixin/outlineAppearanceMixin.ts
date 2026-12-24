@@ -11,8 +11,8 @@ export const outlineAppearanceMixin = css<{
   background-color: ${(p) => outlineColors[p.$colorMode].background};
   color: ${(p) => outlineColors[p.$colorMode].color};
   box-shadow: ${(p) => (p.$skeleton ? 'none' : css`inset 0 0 0 1px ${outlineColors[p.$colorMode].border}`)};
-  &&& *[fill^='#'] {
-    fill: ${(p) => outlineColors[p.$colorMode].color};
+  &&& svg:not([data-spinner-icon]) {
+    color: ${(p) => outlineColors[p.$colorMode].iconColor};
   }
 
   &&&:hover:not(:disabled):not([aria-disabled]) {
@@ -28,10 +28,10 @@ export const outlineAppearanceMixin = css<{
     background-color: ${(p) =>
       (p.$buttonGroup ? outlineColors[p.$colorMode].background : outlineColors[p.$colorMode].backgroundDisabled)(p)};
     color: ${(p) => outlineColors[p.$colorMode].colorDisabled};
+    &&& svg:not([data-spinner-icon]) {
+      color: ${(p) => outlineColors[p.$colorMode].colorDisabled};
+    }
     box-shadow: inset 0 0 0 1px
       ${(p) => (p.$buttonGroup ? outlineColors[p.$colorMode].border : outlineColors[p.$colorMode].borderDisabled)(p)};
-    &&& *[fill^='#'] {
-      fill: ${(p) => outlineColors[p.$colorMode].colorDisabled};
-    }
   }
 `;

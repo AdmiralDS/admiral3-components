@@ -78,13 +78,6 @@ export const customAppearanceMixin = css<CustomAppearanceProps>`
         : ''}
   ${(p) => (p.$skeleton ? 'box-shadow: none;' : '')}
 
-  &&& *[fill^='#'] {
-    fill: ${(p) =>
-      p.$colorMode === 'colored' && p.$colorConfig?.textColor
-        ? p.$colorConfig.textColor
-        : getToken(p.$appearance)[p.$colorMode].color};
-  }
-
   &&&:hover:not(:disabled):not([aria-disabled]) {
     background-color: ${(p) =>
       p.$colorMode === 'colored' && p.$colorConfig?.backgroundColor?.hover
@@ -111,8 +104,5 @@ export const customAppearanceMixin = css<CustomAppearanceProps>`
           `
         : '';
     }}
-    &&& *[fill^='#'] {
-      fill: ${getDisabledText};
-    }
   }
 `;
