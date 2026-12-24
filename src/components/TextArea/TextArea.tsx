@@ -2,7 +2,6 @@ import {
   forwardRef,
   useCallback,
   useContext,
-  useEffect,
   useLayoutEffect,
   useRef,
   type ChangeEvent,
@@ -11,6 +10,7 @@ import {
 
 import { NativeTextArea, TextAreaActionPanel, TextAreaContainer } from './style';
 import type { TextAreaProps } from './types';
+import { useFormReset } from '../../hooks/useFormReset';
 import { refSetter } from '../../utils/refSetter';
 import { FormItemContext } from '../_internal/FormItemContext';
 import { ClearInputIconButton, clearNativeTextInput, StyledBaseInputBorder } from '../_internal/InputAtoms';
@@ -131,24 +131,15 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
       };
     }, [autoHeight, updateHeight]);
 
-    // обновление счетчика и высоты после нативного сброса формы через reset
-    useEffect(() => {
-      const form = textareaRef.current?.form;
-      if (!form || (!autoHeight && !onCharacterCountChange)) return;
-      let timer: ReturnType<typeof setTimeout> | undefined;
-      const handleReset = () => {
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          reportCharacterCount();
-          updateHeight();
-        });
-      };
-      form.addEventListener('reset', handleReset);
-      return () => {
-        form.removeEventListener('reset', handleReset);
-        clearTimeout(timer);
-      };
-    }, [autoHeight, onCharacterCountChange, reportCharacterCount, updateHeight]);
+    useFormReset(
+      textareaRef,
+      props.form,
+      () => {
+        reportCharacterCount();
+        updateHeight();
+      },
+      autoHeight || Boolean(onCharacterCountChange),
+    );
 
     const handleClear = () => {
       if (textareaRef.current) {
