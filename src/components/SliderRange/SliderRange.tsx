@@ -1,7 +1,8 @@
-import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
+import { forwardRef, useCallback, useRef, useState } from 'react';
 
 import { StyledSliderRange } from './style';
 import type { SliderRangeProps } from './types';
+import { useFormReset } from '../../hooks/useFormReset';
 import { hasSlotContent } from '../../utils/hasSlotContent';
 import { refSetter } from '../../utils/refSetter';
 import {
@@ -98,23 +99,12 @@ export const SliderRange = forwardRef<HTMLDivElement, SliderRangeProps>(
       onChange?.(next);
     };
 
-    // Обработка нативного reset формы.
-    useEffect(() => {
-      const form = lowerRef.current?.form;
-      if (!form || value !== undefined) return;
-      let timer: ReturnType<typeof setTimeout> | undefined;
-      const reset = (event: Event) => {
-        timer = setTimeout(() => {
-          if (event.defaultPrevented) return;
-          setInternalValue(defaultValue ?? [min, max]);
-        });
-      };
-      form.addEventListener('reset', reset);
-      return () => {
-        form.removeEventListener('reset', reset);
-        clearTimeout(timer);
-      };
-    }, [value, defaultValue, lowerNativeSliderProps?.form, min, max]);
+    useFormReset(
+      lowerRef,
+      lowerNativeSliderProps?.form,
+      () => setInternalValue(defaultValue ?? [min, max]),
+      value === undefined,
+    );
 
     return (
       <StyledSliderRange

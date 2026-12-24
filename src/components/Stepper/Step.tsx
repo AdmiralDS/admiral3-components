@@ -4,19 +4,11 @@ import { ServiceCheckSolid, ServiceCloseCircleSolid, ServiceErrorSolid } from '@
 
 import { STEPPER_DESCRIPTION_OVERFLOW_TOLERANCE } from './constants';
 import { StepperContext } from './StepperContext';
-import {
-  Connector,
-  HiddenText,
-  Indicator,
-  StepDescription,
-  StepLabel,
-  StepSegment,
-  StepText,
-  StepTrack,
-} from './style';
+import { Connector, Indicator, StepDescription, StepLabel, StepSegment, StepText, StepTrack } from './style';
 import type { StepProps, StepVisualState } from './types';
 import { useOverflow } from '../../hooks/useOverflow';
 import { refSetter } from '../../utils/refSetter';
+import { HiddenText } from '../_internal/HiddenText';
 import { Tooltip, TOOLTIP_DELAY, useTooltip } from '../Tooltip';
 
 const STATUS_ICONS = {

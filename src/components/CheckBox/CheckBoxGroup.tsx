@@ -1,8 +1,9 @@
-import { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { forwardRef, useCallback, useMemo, useRef, useState } from 'react';
 
 import { CheckBoxGroupContext } from './CheckBoxGroupContext';
 import type { CheckBoxGroupContextValue } from './CheckBoxGroupContext';
 import type { CheckBoxGroupProps } from './types';
+import { useFormReset } from '../../hooks/useFormReset';
 import { refSetter } from '../../utils/refSetter';
 import { FieldSet } from '../FieldSet';
 
@@ -45,15 +46,12 @@ export const CheckBoxGroup = forwardRef<HTMLFieldSetElement, CheckBoxGroupProps>
       [controlledValue, onChange, value],
     );
 
-    useEffect(() => {
-      const form = fieldSetRef.current?.form;
-
-      if (form && controlledValue === undefined) {
-        const handleReset = () => setUncontrolledValue([...initialValueRef.current]);
-        form.addEventListener('reset', handleReset);
-        return () => form.removeEventListener('reset', handleReset);
-      }
-    }, [controlledValue]);
+    useFormReset(
+      fieldSetRef,
+      props.form,
+      () => setUncontrolledValue([...initialValueRef.current]),
+      controlledValue === undefined,
+    );
 
     const contextValue = useMemo<CheckBoxGroupContextValue>(
       () => ({ value, dimension, disabled, readOnly, onItemChange: handleItemChange }),

@@ -7,6 +7,8 @@ import styled from 'styled-components';
 import {
   Button,
   CheckBox,
+  FileUploader,
+  type FileUploaderItem,
   FormItem,
   Input,
   InputSlider,
@@ -24,6 +26,7 @@ type FormValues = {
   confirmPassword: string;
   email: string;
   website: string;
+  documents: FileUploaderItem[];
   comment: string;
   amount: string;
   amountFrom: string;
@@ -39,6 +42,7 @@ const defaultValues: FormValues = {
   confirmPassword: '',
   email: '',
   website: '',
+  documents: [],
   comment: '',
   amount: '10000.5',
   amountFrom: '10000.5',
@@ -129,6 +133,7 @@ export const ReactHookFormWithFormItemTemplate = () => {
   const confirmPasswordId = `${idPrefix}-rhf-confirm-password`;
   const emailId = `${idPrefix}-rhf-email`;
   const websiteId = `${idPrefix}-rhf-website`;
+  const documentsId = `${idPrefix}-rhf-documents`;
   const commentId = `${idPrefix}-rhf-comment`;
   const agreementErrorId = `${idPrefix}-rhf-agreement-error`;
   const [submittedValues, setSubmittedValues] = useState<FormValues | null>(null);
@@ -199,6 +204,10 @@ export const ReactHookFormWithFormItemTemplate = () => {
           валидность связана с валидатором RHF, а сброс библиотеки — со сбросом нативной формы. InputSliderRange
           подключён через два useController: amountFrom и amountTo — отдельные строки и в RHF, и в FormData. Обе границы
           проверяются после ввода и blur, в том числе при неизменном исходном значении.
+        </Description>
+        <Description>
+          Поле «Документы» необязательное. Добавьте несколько файлов, удалите один и отправьте форму. В результате
+          появятся имена оставшихся файлов и их размеры в байтах. Кнопка «Сбросить» очистит список.
         </Description>
 
         <FormItem
@@ -477,6 +486,24 @@ export const ReactHookFormWithFormItemTemplate = () => {
         </FormItem>
 
         <Controller
+          name="documents"
+          control={control}
+          render={({ field }) => (
+            <FormItem label="Документы" htmlFor={documentsId}>
+              <FileUploader
+                id={documentsId}
+                ref={field.ref}
+                name={field.name}
+                files={field.value}
+                onFilesChange={field.onChange}
+                onBlur={field.onBlur}
+                slotProps={{ list: { 'aria-label': 'Выбранные документы' } }}
+              />
+            </FormItem>
+          )}
+        />
+
+        <Controller
           name="comment"
           control={control}
           render={({ field }) => (
@@ -560,7 +587,18 @@ export const ReactHookFormWithFormItemTemplate = () => {
           </Button>
         </Actions>
 
-        {submittedValues && <Result aria-live="polite">{JSON.stringify(submittedValues, null, 2)}</Result>}
+        {submittedValues && (
+          <Result aria-live="polite">
+            {JSON.stringify(
+              {
+                ...submittedValues,
+                documents: submittedValues.documents.map(({ name, file }) => ({ name, size: file?.size })),
+              },
+              null,
+              2,
+            )}
+          </Result>
+        )}
       </Form>
     </Page>
   );

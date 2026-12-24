@@ -2,6 +2,7 @@ import { forwardRef, useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import { StyledSlider } from './style';
 import type { SliderProps } from './types';
+import { useFormReset } from '../../hooks/useFormReset';
 import { hasSlotContent } from '../../utils/hasSlotContent';
 import { refSetter } from '../../utils/refSetter';
 import {
@@ -92,23 +93,14 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
       if (value === undefined && input && input.valueAsNumber !== currentValue) input.value = String(currentValue);
     }, [currentValue, value]);
 
-    // Обработка нативного reset формы.
-    useEffect(() => {
-      const input = nativeRef.current;
-      const form = input?.form;
-      if (!input || !form || value !== undefined) return;
-      let resetTimer: ReturnType<typeof setTimeout> | undefined;
-      const reset = (event: Event) => {
-        resetTimer = setTimeout(() => {
-          if (!event.defaultPrevented) setInternalValue(input.valueAsNumber);
-        });
-      };
-      form.addEventListener('reset', reset);
-      return () => {
-        form.removeEventListener('reset', reset);
-        clearTimeout(resetTimer);
-      };
-    }, [value, nativeSliderProps?.form]);
+    useFormReset(
+      nativeRef,
+      nativeSliderProps?.form,
+      () => {
+        if (nativeRef.current) setInternalValue(nativeRef.current.valueAsNumber);
+      },
+      value === undefined,
+    );
 
     return (
       <StyledSlider

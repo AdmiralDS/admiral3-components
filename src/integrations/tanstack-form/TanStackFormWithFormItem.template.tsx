@@ -7,6 +7,8 @@ import styled from 'styled-components';
 import {
   Button,
   CheckBox,
+  FileUploader,
+  type FileUploaderItem,
   FormItem,
   Input,
   InputSlider,
@@ -24,6 +26,7 @@ type FormValues = {
   confirmPassword: string;
   email: string;
   website: string;
+  documents: FileUploaderItem[];
   comment: string;
   amount: string;
   amountFrom: string;
@@ -39,6 +42,7 @@ const defaultValues: FormValues = {
   confirmPassword: '',
   email: '',
   website: '',
+  documents: [],
   comment: '',
   amount: '10000.5',
   amountFrom: '10000.5',
@@ -129,6 +133,7 @@ export const TanStackFormWithFormItemTemplate = () => {
   const confirmPasswordId = `${idPrefix}-tanstack-confirm-password`;
   const emailId = `${idPrefix}-tanstack-email`;
   const websiteId = `${idPrefix}-tanstack-website`;
+  const documentsId = `${idPrefix}-tanstack-documents`;
   const commentId = `${idPrefix}-tanstack-comment`;
   const agreementErrorId = `${idPrefix}-tanstack-agreement-error`;
   const [submittedValues, setSubmittedValues] = useState<FormValues | null>(null);
@@ -168,6 +173,10 @@ export const TanStackFormWithFormItemTemplate = () => {
           нативная валидность связана с валидатором TanStack, а сброс библиотеки — со сбросом нативной формы.
           InputSliderRange подключён к двум form.Field: amountFrom и amountTo — отдельные строки и в библиотеке, и в
           FormData. Обе границы проверяются после ввода и blur, даже если исходное значение не изменилось.
+        </Description>
+        <Description>
+          Поле «Документы» необязательное. Добавьте несколько файлов, удалите один и отправьте форму. В результате
+          появятся имена оставшихся файлов и их размеры в байтах. Кнопка «Сбросить» очистит список.
         </Description>
 
         <form.Field name="name" validators={{ onChange: ({ value }) => (value.trim() ? undefined : 'Введите имя') }}>
@@ -546,6 +555,21 @@ export const TanStackFormWithFormItemTemplate = () => {
           )}
         </form.Field>
 
+        <form.Field name="documents">
+          {(field) => (
+            <FormItem label="Документы" htmlFor={documentsId}>
+              <FileUploader
+                id={documentsId}
+                name={field.name}
+                files={field.state.value}
+                onFilesChange={field.handleChange}
+                onBlur={field.handleBlur}
+                slotProps={{ list: { 'aria-label': 'Выбранные документы' } }}
+              />
+            </FormItem>
+          )}
+        </form.Field>
+
         <form.Field name="comment">
           {(field) => (
             <FormItem label="Комментарий" htmlFor={commentId} maxLength={50} counterThreshold={0}>
@@ -626,7 +650,18 @@ export const TanStackFormWithFormItemTemplate = () => {
           </Button>
         </Actions>
 
-        {submittedValues && <Result aria-live="polite">{JSON.stringify(submittedValues, null, 2)}</Result>}
+        {submittedValues && (
+          <Result aria-live="polite">
+            {JSON.stringify(
+              {
+                ...submittedValues,
+                documents: submittedValues.documents.map(({ name, file }) => ({ name, size: file?.size })),
+              },
+              null,
+              2,
+            )}
+          </Result>
+        )}
       </Form>
     </Page>
   );

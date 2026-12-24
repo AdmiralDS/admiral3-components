@@ -4,7 +4,7 @@
       "rawBytes": 8277
     },
     "avatar": {
-      "rawBytes": 19194
+      "rawBytes": 19269
     },
     "badge": {
       "rawBytes": 3394
@@ -19,10 +19,10 @@
       "rawBytes": 6735
     },
     "check-box": {
-      "rawBytes": 12111
+      "rawBytes": 12334
     },
     "chips": {
-      "rawBytes": 33003
+      "rawBytes": 33079
     },
     "divider": {
       "rawBytes": 1543
@@ -32,6 +32,9 @@
     },
     "field-set": {
       "rawBytes": 1719
+    },
+    "file-uploader": {
+      "rawBytes": 35787
     },
     "form-item": {
       "rawBytes": 4829
@@ -43,19 +46,19 @@
       "rawBytes": 14892
     },
     "inline-edit": {
-      "rawBytes": 59187
+      "rawBytes": 59928
     },
     "inline-edit-area": {
-      "rawBytes": 63166
+      "rawBytes": 63904
     },
     "input": {
-      "rawBytes": 24085
+      "rawBytes": 24322
     },
     "input-slider": {
-      "rawBytes": 43664
+      "rawBytes": 43534
     },
     "input-slider-range": {
-      "rawBytes": 48134
+      "rawBytes": 47989
     },
     "link": {
       "rawBytes": 2676
@@ -64,7 +67,7 @@
       "rawBytes": 4030
     },
     "pills": {
-      "rawBytes": 23821
+      "rawBytes": 23896
     },
     "progress-header": {
       "rawBytes": 2489
@@ -76,31 +79,31 @@
       "rawBytes": 2252
     },
     "radio-button": {
-      "rawBytes": 9120
+      "rawBytes": 9366
     },
     "skeleton": {
       "rawBytes": 1298
     },
     "slider": {
-      "rawBytes": 28178
+      "rawBytes": 28436
     },
     "slider-range": {
-      "rawBytes": 28785
+      "rawBytes": 28999
     },
     "spinner": {
       "rawBytes": 6589
     },
     "stepper": {
-      "rawBytes": 35099
+      "rawBytes": 35175
     },
     "stepper-progress": {
       "rawBytes": 5959
     },
     "tag": {
-      "rawBytes": 21690
+      "rawBytes": 21765
     },
     "text-area": {
-      "rawBytes": 28085
+      "rawBytes": 28241
     },
     "toggle": {
       "rawBytes": 7700

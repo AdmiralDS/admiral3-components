@@ -248,6 +248,9 @@ test.describe('ButtonGroup playground', () => {
     await page.goto(getPlaygroundScenarioPath(outlineScenarioId));
 
     const buttons = page.getByTestId('button-group').getByRole('button');
+    await buttons.nth(1).waitFor();
+    await page.evaluate(() => document.fonts.ready);
+
     const before = await buttons.nth(1).boundingBox();
     const boxes = await buttons.evaluateAll((elements) =>
       elements.map((element) => element.getBoundingClientRect().toJSON()),

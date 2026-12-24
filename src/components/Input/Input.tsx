@@ -2,7 +2,6 @@ import {
   forwardRef,
   useCallback,
   useContext,
-  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -13,6 +12,7 @@ import {
 
 import { NativeInput, StyledBaseInputBorder, StyledBaseInputContainer, StyledIconPanel } from './style';
 import type { InputProps } from './types';
+import { useFormReset } from '../../hooks/useFormReset';
 import { hasSlotContent } from '../../utils/hasSlotContent';
 import { isOverflowed } from '../../utils/isOverflowed';
 import { refSetter } from '../../utils/refSetter';
@@ -105,23 +105,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       reportCharacterCount();
     }, [reportCharacterCount, value]);
 
-    // Нативный reset сначала отправляет событие и только затем восстанавливает defaultValue поля.
-    // Откладываем чтение значения, чтобы FormItem получил длину уже сброшенного значения.
-    useEffect(() => {
-      const form = inputRef.current?.form;
-      if (!form || !onCharacterCountChange) return;
-
-      let resetTimer: ReturnType<typeof setTimeout> | undefined;
-      const handleReset = () => {
-        resetTimer = setTimeout(reportCharacterCount);
-      };
-
-      form.addEventListener('reset', handleReset);
-      return () => {
-        form.removeEventListener('reset', handleReset);
-        if (resetTimer !== undefined) clearTimeout(resetTimer);
-      };
-    }, [onCharacterCountChange, reportCharacterCount]);
+    useFormReset(inputRef, props.form, reportCharacterCount, Boolean(onCharacterCountChange));
 
     // Layout cleanup старого Input выполняется до layout effect нового Input при его замене.
     useLayoutEffect(() => () => onCharacterCountChange?.(0), [onCharacterCountChange]);

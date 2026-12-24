@@ -10,6 +10,8 @@ export const VISUAL_SCENARIO_IDS = {
   divider: 'visual/divider',
   dropdown: 'visual/dropdown',
   fieldSet: 'visual/field-set',
+  fileItem: 'visual/file-item',
+  fileUploader: 'visual/file-uploader',
   filterChips: 'visual/filter-chips',
   formItem: 'visual/form-item',
   hint: 'visual/hint',

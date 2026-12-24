@@ -10,6 +10,8 @@ import { ChipVisualTemplate } from './ChipVisual.template';
 import { DividerVisualTemplate } from './DividerVisual.template';
 import { DropdownVisualTemplate } from './DropdownVisual.template';
 import { FieldSetVisualTemplate } from './FieldSetVisual.template';
+import { FileItemVisualTemplate } from './FileItemVisual.template';
+import { FileUploaderVisualTemplate } from './FileUploaderVisual.template';
 import { FilterChipsVisualTemplate } from './FilterChipsVisual.template';
 import { FormItemVisualTemplate } from './FormItemVisual.template';
 import { HintVisualTemplate } from './HintVisual.template';
@@ -80,6 +82,18 @@ export const visualScenarios: PlaygroundScenario[] = [
     title: 'Visual / FieldSet',
     visual: true,
     render: () => <FieldSetVisualTemplate />,
+  },
+  {
+    id: VISUAL_SCENARIO_IDS.fileItem,
+    title: 'Visual / FileItem',
+    visual: true,
+    render: () => <FileItemVisualTemplate />,
+  },
+  {
+    id: VISUAL_SCENARIO_IDS.fileUploader,
+    title: 'Visual / FileUploader',
+    visual: true,
+    render: () => <FileUploaderVisualTemplate />,
   },
   {
     id: VISUAL_SCENARIO_IDS.filterChips,
