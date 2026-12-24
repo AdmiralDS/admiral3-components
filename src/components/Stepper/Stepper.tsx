@@ -15,9 +15,10 @@ import { useRovingFocus, type RovingFocusItem } from '#src/hooks/useRovingFocus'
 import { STEPPER_MOBILE_PADDING, STEPPER_MOBILE_STEP_WIDTH, STEPPER_STATUS_LABELS } from './constants';
 import { Step } from './Step';
 import { StepperContext, type StepRegistration } from './StepperContext';
-import { HiddenText, StepList, StyledStepper } from './style';
+import { StepList, StyledStepper } from './style';
 import type { StepperProps, StepProps } from './types';
 import { refSetter } from '../../utils/refSetter';
+import { HiddenText } from '../_internal/HiddenText';
 
 const isAvailable = (button: HTMLButtonElement) => {
   if (button.tagName !== 'BUTTON' || !button.isConnected || button.disabled) return false;
