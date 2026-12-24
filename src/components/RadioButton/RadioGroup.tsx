@@ -1,8 +1,9 @@
-import { forwardRef, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { forwardRef, useCallback, useId, useMemo, useRef, useState } from 'react';
 
 import { RadioGroupContext } from './RadioGroupContext';
 import type { RadioGroupContextValue } from './RadioGroupContext';
 import type { RadioGroupProps } from './types';
+import { useFormReset } from '../../hooks/useFormReset';
 import { refSetter } from '../../utils/refSetter';
 import { FieldSet } from '../FieldSet';
 
@@ -44,15 +45,12 @@ export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
       [controlledValue, onChange],
     );
 
-    useEffect(() => {
-      const form = fieldSetRef.current?.form;
-
-      if (form && controlledValue === undefined) {
-        const handleReset = () => setUncontrolledValue(initialValueRef.current);
-        form.addEventListener('reset', handleReset);
-        return () => form.removeEventListener('reset', handleReset);
-      }
-    }, [controlledValue]);
+    useFormReset(
+      fieldSetRef,
+      props.form,
+      () => setUncontrolledValue(initialValueRef.current),
+      controlledValue === undefined,
+    );
 
     const contextValue = useMemo<RadioGroupContextValue>(
       () => ({

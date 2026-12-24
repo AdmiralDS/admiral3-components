@@ -1,6 +1,6 @@
 import { createRef } from 'react';
 
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { RADIO_BUTTON_DIMENSIONS, RADIO_BUTTON_DIMENSION_PARAMETERS } from './constants';
@@ -214,7 +214,7 @@ describe('RadioButton components', () => {
       expect(onGroupChange).toHaveBeenCalledWith('yes');
     });
 
-    it('restores the initial uncontrolled value when the form is reset', () => {
+    it('restores the initial uncontrolled value when the form is reset and honors a cancelled reset', async () => {
       render(
         <form aria-label="Form">
           <RadioGroup name="answer" defaultValue="yes">
@@ -227,9 +227,14 @@ describe('RadioButton components', () => {
       fireEvent.click(screen.getByRole('radio', { name: 'No' }));
       expect(screen.getByRole('radio', { name: 'No' })).toBeChecked();
 
-      fireEvent.reset(screen.getByRole('form', { name: 'Form' }));
+      const form = screen.getByRole('form', { name: 'Form' }) as HTMLFormElement;
+      form.addEventListener('reset', (event) => event.preventDefault(), { once: true });
+      form.reset();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(screen.getByRole('radio', { name: 'No' })).toBeChecked();
 
-      expect(screen.getByRole('radio', { name: 'Yes' })).toBeChecked();
+      form.reset();
+      await waitFor(() => expect(screen.getByRole('radio', { name: 'Yes' })).toBeChecked());
     });
 
     it('does not change a controlled value when the form is reset', () => {
