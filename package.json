@@ -42,6 +42,10 @@
       "types": "./dist/components/Chips/index.d.ts",
       "import": "./dist/components/Chips/index.js"
     },
+    "./content-switcher": {
+      "types": "./dist/components/ContentSwitcher/index.d.ts",
+      "import": "./dist/components/ContentSwitcher/index.js"
+    },
     "./divider": {
       "types": "./dist/components/Divider/index.d.ts",
       "import": "./dist/components/Divider/index.js"
