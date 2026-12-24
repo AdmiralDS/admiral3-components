@@ -1,7 +1,6 @@
 import {
   forwardRef,
   useContext,
-  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -12,6 +11,7 @@ import {
 
 import { StyledInputSlider } from './style';
 import type { InputSliderProps } from './types';
+import { useFormReset } from '../../hooks/useFormReset';
 import { refSetter } from '../../utils/refSetter';
 import { FormItemContext } from '../_internal/FormItemContext';
 import { getSliderMarks, normalizeSliderSelection } from '../_internal/SliderAtoms';
@@ -150,23 +150,10 @@ export const InputSlider = forwardRef<HTMLDivElement, InputSliderProps>(
       inputProps.onBlur?.(event);
     };
 
-    useEffect(() => {
-      const nativeForm = inputRef.current?.form;
-      if (!nativeForm) return;
-      let timer: ReturnType<typeof setTimeout> | undefined;
-      const reset = (event: Event) => {
-        timer = setTimeout(() => {
-          if (event.defaultPrevented) return;
-          setDraft(null);
-          if (value === undefined) setInternalValue(resetValue);
-        });
-      };
-      nativeForm.addEventListener('reset', reset);
-      return () => {
-        nativeForm.removeEventListener('reset', reset);
-        clearTimeout(timer);
-      };
-    }, [value, resetValue, form]);
+    useFormReset(inputRef, form, () => {
+      setDraft(null);
+      if (value === undefined) setInternalValue(resetValue);
+    });
 
     return (
       <StyledInputSlider ref={ref} {...props}>
