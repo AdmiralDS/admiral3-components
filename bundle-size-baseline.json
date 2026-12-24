@@ -40,10 +40,10 @@
       "rawBytes": 14817
     },
     "inline-edit": {
-      "rawBytes": 59187
+      "rawBytes": 59699
     },
     "inline-edit-area": {
-      "rawBytes": 63166
+      "rawBytes": 63677
     },
     "input": {
       "rawBytes": 24085
@@ -86,6 +86,9 @@
     },
     "spinner": {
       "rawBytes": 6589
+    },
+    "static-notification": {
+      "rawBytes": 5563
     },
     "stepper": {
       "rawBytes": 35099

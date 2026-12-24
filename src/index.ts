@@ -27,6 +27,7 @@ export * from './components/Skeleton';
 export * from './components/Slider';
 export * from './components/SliderRange';
 export * from './components/Spinner';
+export * from './components/StaticNotification';
 export * from './components/Stepper';
 export * from './components/StepperProgress';
 export * from './components/Tag';

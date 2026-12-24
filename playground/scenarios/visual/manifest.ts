@@ -30,6 +30,7 @@ export const VISUAL_SCENARIO_IDS = {
   slider: 'visual/slider',
   sliderRange: 'visual/slider-range',
   spinner: 'visual/spinner',
+  staticNotification: 'visual/static-notification',
   stepper: 'visual/stepper',
   stepperProgress: 'visual/stepper-progress',
   tag: 'visual/tag',

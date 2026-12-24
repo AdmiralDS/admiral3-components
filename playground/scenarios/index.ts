@@ -29,6 +29,7 @@ import { skeletonScenarios } from './skeleton';
 import { sliderScenarios } from './slider';
 import { sliderRangeScenarios } from './slider-range';
 import { spinnerScenarios } from './spinner';
+import { staticNotificationScenarios } from './static-notification';
 import { stepperScenarios } from './stepper';
 import { stepperProgressScenarios } from './stepper-progress';
 import { tagScenarios } from './tag';
@@ -74,6 +75,7 @@ export const playgroundScenarios = [
   ...sliderScenarios,
   ...sliderRangeScenarios,
   ...spinnerScenarios,
+  ...staticNotificationScenarios,
   ...stepperScenarios,
   ...stepperProgressScenarios,
   ...tagScenarios,

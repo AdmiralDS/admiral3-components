@@ -126,6 +126,10 @@
       "types": "./dist/components/Spinner/index.d.ts",
       "import": "./dist/components/Spinner/index.js"
     },
+    "./static-notification": {
+      "types": "./dist/components/StaticNotification/index.d.ts",
+      "import": "./dist/components/StaticNotification/index.js"
+    },
     "./stepper": {
       "types": "./dist/components/Stepper/index.d.ts",
       "import": "./dist/components/Stepper/index.js"
