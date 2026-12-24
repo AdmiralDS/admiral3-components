@@ -27,6 +27,9 @@
     "divider": {
       "rawBytes": 1543
     },
+    "dropdown": {
+      "rawBytes": 6137
+    },
     "field-set": {
       "rawBytes": 1719
     },
@@ -37,7 +40,7 @@
       "rawBytes": 9796
     },
     "hint": {
-      "rawBytes": 14817
+      "rawBytes": 14892
     },
     "inline-edit": {
       "rawBytes": 59699
@@ -100,13 +103,13 @@
       "rawBytes": 21690
     },
     "text-area": {
-      "rawBytes": 28009
+      "rawBytes": 28085
     },
     "toggle": {
       "rawBytes": 7700
     },
     "tooltip": {
-      "rawBytes": 10943
+      "rawBytes": 11016
     }
   },
   "version": 1
