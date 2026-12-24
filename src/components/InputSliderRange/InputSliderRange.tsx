@@ -14,6 +14,7 @@ import {
 
 import { InputSliderRangeFields, StyledInputSliderRange } from './style';
 import type { InputSliderRangeProps, InputSliderRangeValue } from './types';
+import { useFormReset } from '../../hooks/useFormReset';
 import { refSetter } from '../../utils/refSetter';
 import { FormItemContext } from '../_internal/FormItemContext';
 import { normalizeSliderValue } from '../_internal/SliderAtoms';
@@ -362,25 +363,10 @@ export const InputSliderRange = forwardRef<HTMLDivElement, InputSliderRangeProps
       };
     });
 
-    // Пересоздание пары value не должно отменять отложенную очистку текста при reset.
-    const isControlled = value !== undefined;
-    useEffect(() => {
-      const nativeForm = lowerRef.current?.form;
-      if (!nativeForm) return;
-      let timer: ReturnType<typeof setTimeout> | undefined;
-      const reset = (event: Event) => {
-        timer = setTimeout(() => {
-          if (event.defaultPrevented) return;
-          setDrafts([null, null]);
-          if (!isControlled) setInternalValue([resetLower, resetUpper]);
-        });
-      };
-      nativeForm.addEventListener('reset', reset);
-      return () => {
-        nativeForm.removeEventListener('reset', reset);
-        clearTimeout(timer);
-      };
-    }, [isControlled, resetLower, resetUpper, form]);
+    useFormReset(lowerRef, form, () => {
+      setDrafts([null, null]);
+      if (value === undefined) setInternalValue([resetLower, resetUpper]);
+    });
 
     return (
       <StyledInputSliderRange ref={ref} {...props}>
